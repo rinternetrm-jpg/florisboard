@@ -65,12 +65,33 @@ val FlorisImeThemeBaseStyle = SnyggStylesheet.v2 {
         foreground = `var`("--on-surface")
     }
     FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(KeyCode.ENTER)) {
-        background = `var`("--primary")
+        background = `var`("--surface")
         foreground = `var`("--on-surface")
     }
     FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(KeyCode.ENTER), selector = SnyggSelector.PRESSED) {
-        background = `var`("--primary-variant")
+        background = `var`("--surface-variant")
         foreground = `var`("--on-surface")
+    }
+    // SMARTKLICK: Voice button styling - GREEN #4CAF50
+    // Using literal values -9950 and -9951 instead of KeyCode constants
+    FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(-9950)) {
+        background = rgbaColor(76, 175, 80)  // #4CAF50 Material Green 500
+        foreground = rgbaColor(255, 255, 255)
+    }
+    FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(-9950), selector = SnyggSelector.PRESSED) {
+        background = rgbaColor(56, 142, 60)  // #388E3C Darker green when pressed
+        foreground = rgbaColor(255, 255, 255)
+    }
+    // SMARTKLICK: K-Button (Correct) styling - GREEN #4CAF50, turns ORANGE when pressed
+    FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(-9951)) {
+        background = rgbaColor(76, 175, 80)  // #4CAF50 Material Green 500
+        foreground = rgbaColor(255, 255, 255)
+        fontSize = fontSize(20.sp)  // Make sure K is visible
+    }
+    FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(-9951), selector = SnyggSelector.PRESSED) {
+        background = rgbaColor(255, 152, 0)  // #FF9800 ORANGE when pressed/processing
+        foreground = rgbaColor(255, 255, 255)
+        fontSize = fontSize(20.sp)
     }
     FlorisImeUi.Key.elementName(FlorisImeUi.Attr.Code to listOf(KeyCode.SPACE)) {
         background = `var`("--surface")

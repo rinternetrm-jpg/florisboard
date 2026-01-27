@@ -80,7 +80,14 @@ object FlorisImeSizing {
     @Composable
     fun smartbarUiHeight(): Dp {
         val prefs by FlorisPreferenceStore
-        val smartbarEnabled by prefs.smartbar.enabled.observeAsState()
+        val context = LocalContext.current
+        // SMARTKLICK: Observe settings version to trigger recomposition
+        val settingsVersion by dev.patrickgold.florisboard.FlorisImeService.smartklickSettingsVersion.collectAsState()
+        // SMARTKLICK: Read navbar/smartbar setting directly from SharedPreferences
+        val smartklickPrefs = context.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+        val smartbarEnabled = smartklickPrefs.getBoolean("navbar_enabled", true)
+        android.util.Log.d("FlorisImeSizing", "SMARTKLICK navbar_enabled=$smartbarEnabled (v$settingsVersion)")
+
         val smartbarLayout by prefs.smartbar.layout.observeAsState()
         val extendedActionsExpanded by prefs.smartbar.extendedActionsExpanded.observeAsState()
         val extendedActionsPlacement by prefs.smartbar.extendedActionsPlacement.observeAsState()
@@ -113,11 +120,23 @@ object FlorisImeSizing {
 @Composable
 fun ProvideKeyboardRowBaseHeight(content: @Composable () -> Unit) {
     val prefs by FlorisPreferenceStore
-    val resources = LocalContext.current.resources
+    val context = LocalContext.current
+    val resources = context.resources
     val configuration = LocalConfiguration.current
 
-    val heightFactorPortrait by prefs.keyboard.heightFactorPortrait.observeAsTransformingState { it.toFloat() / 100f }
-    val heightFactorLandscape by prefs.keyboard.heightFactorLandscape.observeAsTransformingState { it.toFloat() / 100f }
+    // SMARTKLICK: Observe settings version to trigger recomposition when settings change
+    val settingsVersion by dev.patrickgold.florisboard.FlorisImeService.smartklickSettingsVersion.collectAsState()
+
+    // SMARTKLICK: Read directly from SharedPreferences for immediate effect
+    val smartklickPrefs = context.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+    val keyHeight = smartklickPrefs.getInt("key_height", 42)
+    // Map: 42px -> 100%, so factor = (value / 42) * 100 / 100 = value / 42
+    val smartklickHeightFactor = (keyHeight.toFloat() / 42f).coerceIn(0.5f, 1.5f)
+
+    android.util.Log.d("FlorisImeSizing", "SMARTKLICK key_height=$keyHeight -> factor=$smartklickHeightFactor (v$settingsVersion)")
+
+    val heightFactorPortrait = smartklickHeightFactor
+    val heightFactorLandscape = smartklickHeightFactor
     val oneHandedMode by prefs.keyboard.oneHandedModeEnabled.observeAsState()
     val oneHandedModeScaleFactor by prefs.keyboard.oneHandedModeScaleFactor.observeAsTransformingState { it.toFloat() / 100f }
 
@@ -129,7 +148,7 @@ fun ProvideKeyboardRowBaseHeight(content: @Composable () -> Unit) {
     }
     val baseRowHeight = remember(
         configuration, resources, heightFactorPortrait, heightFactorLandscape,
-        oneHandedMode, oneHandedModeScaleFactor, systemBarHeights,
+        oneHandedMode, oneHandedModeScaleFactor, systemBarHeights, settingsVersion,
     ) {
         calcInputViewHeight(resources, systemBarHeights) * when {
             configuration.isOrientationLandscape() -> heightFactorLandscape

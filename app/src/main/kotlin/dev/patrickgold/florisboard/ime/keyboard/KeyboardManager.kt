@@ -62,6 +62,7 @@ import dev.patrickgold.florisboard.lib.ext.ExtensionComponentName
 import dev.patrickgold.florisboard.lib.titlecase
 import dev.patrickgold.florisboard.lib.uppercase
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
+import dev.patrickgold.florisboard.ime.smartbar.SmartklickVoiceCallback
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.florisboard.subtypeManager
 import java.lang.ref.WeakReference
@@ -214,7 +215,11 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
 
     fun reevaluateInputShiftState() {
         if (activeState.inputShiftState != InputShiftState.CAPS_LOCK && !inputEventDispatcher.isPressed(KeyCode.SHIFT)) {
-            val shift = prefs.correction.autoCapitalization.get()
+            // SMARTKLICK: Read auto_caps directly from SharedPreferences
+            val smartklickPrefs = appContext.getSharedPreferences("VoiceKeyboardPrefs", android.content.Context.MODE_PRIVATE)
+            val autoCapsEnabled = smartklickPrefs.getBoolean("auto_caps", true)
+            android.util.Log.d("KeyboardManager", "SMARTKLICK auto_caps=$autoCapsEnabled")
+            val shift = autoCapsEnabled
                 && subtypeManager.activeSubtype.primaryLocale.supportsCapitalization
                 && editorInstance.activeCursorCapsMode != InputAttributes.CapsMode.NONE
             activeState.inputShiftState = when {
@@ -677,6 +682,38 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         activeState.isCharHalfWidth = true
     }
 
+    /**
+     * Handles a [KeyCode.SMARTKLICK_VOICE] event.
+     * SMARTKLICK: Switch to Voice UI mode integrated in keyboard
+     */
+    fun handleSmartklickVoice() {
+        android.util.Log.d("SmartklickDebug", "handleSmartklickVoice called! Switching to VOICE mode")
+        android.util.Log.d("SmartklickDebug", "Before: imeUiMode=${activeState.imeUiMode}")
+        activeState.imeUiMode = ImeUiMode.VOICE
+        android.util.Log.d("SmartklickDebug", "After: imeUiMode=${activeState.imeUiMode}")
+    }
+
+    /**
+     * Handles a [KeyCode.SMARTKLICK_CORRECT] event.
+     * This triggers the Smartklick text correction via the registered callback.
+     */
+    fun handleSmartklickCorrect() {
+        android.util.Log.d("SmartklickDebug", "handleSmartklickCorrect called!")
+        val callback = SmartklickVoiceCallback.get()
+        android.util.Log.d("SmartklickDebug", "Callback is: $callback")
+        if (callback != null) {
+            SmartklickVoiceCallback.setProcessing(true)
+            appContext.showShortToastSync("Korrigiere Text...")
+            callback.onCorrectButtonUp {
+                // Called when correction is complete
+                android.util.Log.d("SmartklickDebug", "Correction complete callback")
+                SmartklickVoiceCallback.setProcessing(false)
+            }
+        } else {
+            appContext.showShortToastSync("Smartklick nicht initialisiert!")
+        }
+    }
+
     override fun onInputKeyDown(data: KeyData) {
         when (data.code) {
             KeyCode.ARROW_DOWN,
@@ -694,6 +731,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     override fun onInputKeyUp(data: KeyData) = activeState.batchEdit {
+        android.util.Log.d("SmartklickDebug", "KeyboardManager.onInputKeyUp: code=${data.code}")
         when (data.code) {
             KeyCode.ARROW_DOWN,
             KeyCode.ARROW_LEFT,
@@ -746,6 +784,14 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             KeyCode.IME_UI_MODE_MEDIA -> activeState.imeUiMode = ImeUiMode.MEDIA
             KeyCode.IME_UI_MODE_CLIPBOARD -> activeState.imeUiMode = ImeUiMode.CLIPBOARD
             KeyCode.VOICE_INPUT -> FlorisImeService.switchToVoiceInputMethod()
+            KeyCode.SMARTKLICK_VOICE -> {
+                android.util.Log.d("SmartklickDebug", "SMARTKLICK_VOICE case matched!")
+                handleSmartklickVoice()
+            }
+            KeyCode.SMARTKLICK_CORRECT -> {
+                android.util.Log.d("SmartklickDebug", "SMARTKLICK_CORRECT case matched!")
+                handleSmartklickCorrect()
+            }
             KeyCode.KANA_SWITCHER -> handleKanaSwitch()
             KeyCode.KANA_HIRA -> handleKanaHira()
             KeyCode.KANA_KATA -> handleKanaKata()

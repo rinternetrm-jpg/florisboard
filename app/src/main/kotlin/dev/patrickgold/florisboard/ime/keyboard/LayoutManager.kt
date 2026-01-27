@@ -248,6 +248,11 @@ class LayoutManager(context: Context) {
             }
             for (modRowI in 1 until modifierLayout.arrangement.size) {
                 val modRow = modifierLayout.arrangement[modRowI]
+                android.util.Log.d("SmartklickDebug", "Adding mod row $modRowI with ${modRow.size} keys")
+                for ((idx, key) in modRow.withIndex()) {
+                    val keyData = key as? dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
+                    android.util.Log.d("SmartklickDebug", "  Key $idx: code=${keyData?.code}, label=${keyData?.label}")
+                }
                 val rowArray = Array(modRow.size) { TextKey(modRow[it]) }
                 computedArrangement.add(rowArray)
             }

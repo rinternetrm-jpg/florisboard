@@ -149,6 +149,8 @@ data class TextKeyData(
                 TOGGLE_ACTIONS_EDITOR,
                 TOGGLE_INCOGNITO_MODE,
                 TOGGLE_AUTOCORRECT,
+                SMARTKLICK_VOICE,
+                SMARTKLICK_CORRECT,
             )
         }
 
@@ -518,6 +520,20 @@ data class TextKeyData(
             type = KeyType.FUNCTION,
             code = KeyCode.TOGGLE_AUTOCORRECT,
             label = "toggle_autocorrect",
+        )
+
+        /** Predefined key data for [KeyCode.SMARTKLICK_VOICE] - Smartklick Voice Recording */
+        val SMARTKLICK_VOICE = TextKeyData(
+            type = KeyType.FUNCTION,
+            code = KeyCode.SMARTKLICK_VOICE,
+            label = "mic",
+        )
+
+        /** Predefined key data for [KeyCode.SMARTKLICK_CORRECT] - Smartklick K-Button for text correction */
+        val SMARTKLICK_CORRECT = TextKeyData(
+            type = KeyType.FUNCTION,
+            code = KeyCode.SMARTKLICK_CORRECT,
+            label = "K",
         )
     }
 }

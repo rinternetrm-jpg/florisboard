@@ -17,7 +17,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.agp.application)
+    alias(libs.plugins.agp.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.plugin.compose)
     alias(libs.plugins.kotlin.serialization)
@@ -30,13 +30,6 @@ val projectTargetSdk: String by project
 val projectCompileSdk: String by project
 val projectVersionCode: String by project
 val projectVersionName: String by project
-val projectVersionNameSuffix = projectVersionName.substringAfter("-", "").let { suffix ->
-    if (suffix.isNotEmpty()) {
-        "-$suffix"
-    } else {
-        suffix
-    }
-}
 
 kotlin {
     compilerOptions {
@@ -67,17 +60,23 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.patrickgold.florisboard"
         minSdk = projectMinSdk.toInt()
-        targetSdk = projectTargetSdk.toInt()
-        versionCode = projectVersionCode.toInt()
-        versionName = projectVersionName.substringBefore("-")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles("consumer-rules.pro")
 
+        // BuildConfig fields for library compatibility
         buildConfigField("String", "BUILD_COMMIT_HASH", "\"${getGitCommitHash().get()}\"")
         buildConfigField("String", "FLADDONS_API_VERSION", "\"v~draft2\"")
         buildConfigField("String", "FLADDONS_STORE_URL", "\"beta.addons.florisboard.org\"")
+        buildConfigField("String", "APPLICATION_ID", "\"com.romu.voicekeyboard\"")
+        buildConfigField("String", "VERSION_NAME", "\"${projectVersionName}\"")
+        buildConfigField("int", "VERSION_CODE", projectVersionCode)
+
+        // Static resource values (replacing dynamic resValue)
+        resValue("string", "floris_app_name", "Smartklick")
+        resValue("mipmap", "floris_app_icon", "@mipmap/ic_app_icon_stable")
+        resValue("mipmap", "floris_app_icon_round", "@mipmap/ic_app_icon_stable_round")
 
         sourceSets {
             maybeCreate("main").apply {
@@ -91,15 +90,6 @@ android {
         }
     }
 
-    bundle {
-        language {
-            // We disable language split because FlorisBoard does not use
-            // runtime Google Play Service APIs and thus cannot dynamically
-            // request to download the language resources for a specific locale.
-            enableSplit = false
-        }
-    }
-
     buildFeatures {
         buildConfig = true
         compose = true
@@ -107,49 +97,12 @@ android {
 
     buildTypes {
         named("debug") {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug+${getGitCommitHash(short = true).get()}"
-
-            isDebuggable = true
             isJniDebuggable = false
-
-            resValue("mipmap", "floris_app_icon", "@mipmap/ic_app_icon_debug")
-            resValue("mipmap", "floris_app_icon_round", "@mipmap/ic_app_icon_debug_round")
-            resValue("drawable", "floris_app_icon_foreground", "@drawable/ic_app_icon_debug_foreground")
-            resValue("string", "floris_app_name", "FlorisBoard Debug")
-        }
-
-        create("beta") {
-            applicationIdSuffix = ".beta"
-            versionNameSuffix = projectVersionNameSuffix
-
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            isMinifyEnabled = true
-            isShrinkResources = true
-
-            resValue("mipmap", "floris_app_icon", "@mipmap/ic_app_icon_beta")
-            resValue("mipmap", "floris_app_icon_round", "@mipmap/ic_app_icon_beta_round")
-            resValue("drawable", "floris_app_icon_foreground", "@drawable/ic_app_icon_beta_foreground")
-            resValue("string", "floris_app_name", "FlorisBoard Beta")
         }
 
         named("release") {
-            versionNameSuffix = projectVersionNameSuffix
-
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            isMinifyEnabled = true
-            isShrinkResources = true
-
-            resValue("mipmap", "floris_app_icon", "@mipmap/ic_app_icon_stable")
-            resValue("mipmap", "floris_app_icon_round", "@mipmap/ic_app_icon_stable_round")
-            resValue("drawable", "floris_app_icon_foreground", "@drawable/ic_app_icon_stable_foreground")
-            resValue("string", "floris_app_name", "@string/app_name")
-        }
-
-        create("benchmark") {
-            initWith(getByName("release"))
-            signingConfig = signingConfigs.getByName("debug")
-            matchingFallbacks += listOf("release")
+            isMinifyEnabled = false  // Let the app module handle minification
         }
     }
 
@@ -180,8 +133,6 @@ tasks.withType<Test> {
 dependencies {
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
-    // testImplementation(composeBom)
-    // androidTestImplementation(composeBom)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.activity.ktx)
@@ -212,13 +163,15 @@ dependencies {
     ksp(libs.patrickgold.jetpref.datastore.model.processor)
     implementation(libs.patrickgold.jetpref.datastore.ui)
     implementation(libs.patrickgold.jetpref.material.ui)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.sse)
 
-    implementation(projects.lib.android)
-    implementation(projects.lib.color)
-    implementation(projects.lib.compose)
-    implementation(projects.lib.kotlin)
-    implementation(projects.lib.native)
-    implementation(projects.lib.snygg)
+    implementation(projects.florisboard.lib.android)
+    implementation(projects.florisboard.lib.color)
+    implementation(projects.florisboard.lib.compose)
+    implementation(projects.florisboard.lib.kotlin)
+    implementation(projects.florisboard.lib.native)
+    implementation(projects.florisboard.lib.snygg)
 
     testImplementation(libs.kotlin.test.junit5)
     androidTestImplementation(libs.androidx.test.ext)
@@ -226,16 +179,27 @@ dependencies {
 }
 
 fun getGitCommitHash(short: Boolean = false): Provider<String> {
-    if (!File(".git").exists()) {
-        return providers.provider { "null" }
+    // Check for .git in project root or florisboard directory
+    val rootGit = rootProject.projectDir.resolve(".git")
+    val florisGit = projectDir.resolve("../../.git")
+
+    if (!rootGit.exists() && !florisGit.exists()) {
+        return providers.provider { "smartklick" }
     }
 
-    val execProvider = providers.exec {
-        if (short) {
-            commandLine("git", "rev-parse", "--short", "HEAD")
-        } else {
-            commandLine("git", "rev-parse", "HEAD")
+    return try {
+        val execProvider = providers.exec {
+            isIgnoreExitValue = true
+            if (short) {
+                commandLine("git", "rev-parse", "--short", "HEAD")
+            } else {
+                commandLine("git", "rev-parse", "HEAD")
+            }
         }
+        execProvider.standardOutput.asText.map { output ->
+            output.trim().ifEmpty { "smartklick" }
+        }
+    } catch (e: Exception) {
+        providers.provider { "smartklick" }
     }
-    return execProvider.standardOutput.asText.map { it.trim() }
 }

@@ -67,7 +67,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.kotlinx.serialization.json)
 
-    implementation(projects.lib.android)
-    implementation(projects.lib.kotlin)
+    implementation(projects.florisboard.lib.android)
+    implementation(projects.florisboard.lib.kotlin)
 }
 

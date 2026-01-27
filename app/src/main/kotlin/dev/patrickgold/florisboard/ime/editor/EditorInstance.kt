@@ -113,8 +113,13 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
             KeyboardMode.PHONE,
             KeyboardMode.PHONE2,
             -> false
-            else -> activeState.keyVariation != KeyVariation.PASSWORD &&
-                prefs.suggestion.enabled.get()// &&
+            else -> {
+                // SMARTKLICK: Read word_suggestions directly from SharedPreferences
+                val smartklickPrefs = appContext.getSharedPreferences("VoiceKeyboardPrefs", android.content.Context.MODE_PRIVATE)
+                val wordSuggestionsEnabled = smartklickPrefs.getBoolean("word_suggestions", true)
+                android.util.Log.d("EditorInstance", "SMARTKLICK word_suggestions=$wordSuggestionsEnabled")
+                activeState.keyVariation != KeyVariation.PASSWORD && wordSuggestionsEnabled
+            }
             //!instance.inputAttributes.flagTextAutoComplete &&
             //!instance.inputAttributes.flagTextNoSuggestions
         }

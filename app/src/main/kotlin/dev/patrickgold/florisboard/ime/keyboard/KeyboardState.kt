@@ -93,6 +93,7 @@ open class KeyboardState protected constructor(open var rawValue: ULong) {
         const val F_IS_RTL_LAYOUT_DIRECTION: ULong =        0x08000000u
 
         const val F_IS_SUBTYPE_SELECTION_VISIBLE: ULong =   0x1_0000_0000u
+        const val F_IS_ADD_KEYBOARD_VISIBLE: ULong =        0x2_0000_0000u  // SMARTKLICK: Add keyboard panel
 
         const val F_DEBUG_SHOW_DRAG_AND_DROP_HELPERS =      0x01_00_00_00_00_00_00_00uL
 
@@ -195,6 +196,11 @@ open class KeyboardState protected constructor(open var rawValue: ULong) {
         get() = getFlag(F_IS_SUBTYPE_SELECTION_VISIBLE)
         set(v) { setFlag(F_IS_SUBTYPE_SELECTION_VISIBLE, v) }
 
+    // SMARTKLICK: Add keyboard panel visibility
+    var isAddKeyboardVisible: Boolean
+        get() = getFlag(F_IS_ADD_KEYBOARD_VISIBLE)
+        set(v) { setFlag(F_IS_ADD_KEYBOARD_VISIBLE, v) }
+
     var isComposingEnabled: Boolean
         get() = getFlag(F_IS_COMPOSING_ENABLED)
         set(v) { setFlag(F_IS_COMPOSING_ENABLED, v) }
@@ -238,7 +244,11 @@ class ObservableKeyboardState private constructor(
      * Dispatches the new state to all observers if [batchEditCount] is [BATCH_ZERO] (= no active batch edits).
      */
     private fun dispatchState() {
-        if (batchEditCount.get() == BATCH_ZERO) {
+        val count = batchEditCount.get()
+        // SMARTKLICK: Debug logging
+        android.util.Log.d("SmartklickDebug", "dispatchState called, batchEditCount=$count, imeUiMode=$imeUiMode")
+        if (count == BATCH_ZERO) {
+            android.util.Log.d("SmartklickDebug", "dispatchState: dispatching new state, imeUiMode=$imeUiMode")
             dispatchFlow.value = this.snapshot()
         }
     }

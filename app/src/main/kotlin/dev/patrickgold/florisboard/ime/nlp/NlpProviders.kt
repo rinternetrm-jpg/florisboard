@@ -217,13 +217,27 @@ interface SuggestionProvider : NlpProvider {
             val end = it.last()
             val isWord = it.ruleStatus != BreakIterator.WORD_NONE
             if (isWord) {
-                val start = it.previous().let { pos ->
+                var start = it.previous().let { pos ->
                     // Include Emoji indicator in local composing. This is required so that emoji suggestion indicator'
                     // can be detected in the composing text.
                     (pos - 1).takeIf { updatedPos ->
                         textBeforeSelection.getOrNull(updatedPos) == EmojiSuggestionType.LEADING_COLON.prefix.first()
                     } ?: pos
                 }
+
+                // SMARTKLICK FIX: Treat punctuation as word boundaries
+                // If the "word" contains punctuation (like "ein.p"), only return the part after the punctuation
+                val punctuationChars = ".!?;:"
+                val wordText = textBeforeSelection.substring(start, end)
+                val lastPunctIndex = wordText.indexOfLast { it in punctuationChars }
+                if (lastPunctIndex >= 0 && lastPunctIndex < wordText.length - 1) {
+                    // There's text after the punctuation - that's the real current word
+                    start = start + lastPunctIndex + 1
+                } else if (lastPunctIndex == wordText.length - 1) {
+                    // Word ends with punctuation - no current word
+                    return@word EditorRange.Unspecified
+                }
+
                 EditorRange(start, end)
             } else {
                 EditorRange.Unspecified

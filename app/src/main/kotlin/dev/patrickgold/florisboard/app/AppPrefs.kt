@@ -861,7 +861,8 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
 
                 val arrangement = QuickActionJsonConfig.decodeFromString<QuickActionArrangement>(entry.rawValue)
                 var newArrangement = arrangement.copy(
-                    stickyAction = arrangement.stickyAction?.let{ migrateAction(it) },
+                    // Smartklick: Always set SMARTKLICK_VOICE as sticky action
+                    stickyAction = QuickAction.InsertKey(TextKeyData.SMARTKLICK_VOICE),
                     dynamicActions = arrangement.dynamicActions.map { migrateAction(it) },
                     hiddenActions = arrangement.hiddenActions.map { migrateAction(it) },
                 )

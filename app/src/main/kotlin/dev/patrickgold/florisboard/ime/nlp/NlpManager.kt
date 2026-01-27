@@ -53,6 +53,8 @@ private const val BLANK_STR_PATTERN = "^\\s*$"
 
 class NlpManager(context: Context) {
     private val blankStrRegex = Regex(BLANK_STR_PATTERN)
+    // SMARTKLICK: Store context for SharedPreferences access
+    private val appContext = context.applicationContext
 
     private val prefs by FlorisPreferenceStore
     private val clipboardManager by context.clipboardManager()
@@ -191,10 +193,15 @@ class NlpManager(context: Context) {
         }
     }
 
-    fun isSuggestionOn(): Boolean =
-        prefs.suggestion.enabled.get()
+    fun isSuggestionOn(): Boolean {
+        // SMARTKLICK: Read word_suggestions directly from SharedPreferences
+        val smartklickPrefs = appContext.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+        val wordSuggestionsEnabled = smartklickPrefs.getBoolean("word_suggestions", true)
+        android.util.Log.d("NlpManager", "SMARTKLICK word_suggestions=$wordSuggestionsEnabled")
+        return wordSuggestionsEnabled
             || prefs.emoji.suggestionEnabled.get()
             || providerForcesSuggestionOn(subtypeManager.activeSubtype)
+    }
 
     fun suggest(subtype: Subtype, content: EditorContent) {
         val reqTime = SystemClock.uptimeMillis()

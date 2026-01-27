@@ -98,22 +98,29 @@ fun QuickActionButton(
                 .indication(interactionSource, LocalIndication.current)
                 .pointerInput(action, isEnabled) {
                     awaitEachGesture {
+                        android.util.Log.d("SmartklickDebug", "QuickActionButton: awaitEachGesture started, isEnabled=$isEnabled, type=$type")
                         val down = awaitFirstDown()
+                        android.util.Log.d("SmartklickDebug", "QuickActionButton: down received")
                         down.consume()
                         if (isEnabled && type != QuickActionBarType.EDITOR_TILE) {
                             val press = PressInteraction.Press(down.position)
                             inputFeedbackController?.keyPress(TextKeyData.UNSPECIFIED)
                             interactionSource.tryEmit(press)
+                            android.util.Log.d("SmartklickDebug", "QuickActionButton: calling onPointerDown")
                             action.onPointerDown(context)
                             val up = waitForUpOrCancellation()
                             if (up != null) {
+                                android.util.Log.d("SmartklickDebug", "QuickActionButton: up received, calling onPointerUp")
                                 up.consume()
                                 interactionSource.tryEmit(PressInteraction.Release(press))
                                 action.onPointerUp(context)
                             } else {
+                                android.util.Log.d("SmartklickDebug", "QuickActionButton: up cancelled")
                                 interactionSource.tryEmit(PressInteraction.Cancel(press))
                                 action.onPointerCancel(context)
                             }
+                        } else {
+                            android.util.Log.d("SmartklickDebug", "QuickActionButton: skipped - isEnabled=$isEnabled, type=$type")
                         }
                     }
                 },

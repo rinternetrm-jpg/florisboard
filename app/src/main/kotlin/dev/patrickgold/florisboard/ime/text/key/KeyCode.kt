@@ -112,6 +112,10 @@ object KeyCode {
 
     const val SETTINGS =                    -301
 
+    // Smartklick Integration
+    const val SMARTKLICK_VOICE =            -9950
+    const val SMARTKLICK_CORRECT =          -9951  // K-Button for text correction
+
     const val CURRENCY_SLOT_1 =             -801
     const val CURRENCY_SLOT_2 =             -802
     const val CURRENCY_SLOT_3 =             -803

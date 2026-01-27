@@ -98,6 +98,7 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
         onLongPress: () -> Boolean = { false },
         onRepeat: () -> Boolean = { true },
     ) = runBlocking {
+        android.util.Log.d("SmartklickDebug", "InputEventDispatcher.sendDown: code=${data.code}, receiver=${keyEventReceiver}")
         flogDebug { data.toString() }
         val eventTime = SystemClock.uptimeMillis()
         val result = pressedKeys.withLock { pressedKeys ->
@@ -134,16 +135,21 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
     }
 
     fun sendUp(data: KeyData) = runBlocking {
+        android.util.Log.d("SmartklickDebug", "InputEventDispatcher.sendUp: code=${data.code}, receiver=${keyEventReceiver}")
         flogDebug { data.toString() }
         val (result, isBlocked) = pressedKeys.withLock { pressedKeys ->
-            if (pressedKeys.containsKey(data.code)) {
+            val contains = pressedKeys.containsKey(data.code)
+            android.util.Log.d("SmartklickDebug", "sendUp: pressedKeys contains ${data.code}? $contains")
+            if (contains) {
                 val pressedKeyInfo = pressedKeys.removeAndReturn(data.code)?.also { it.cancelJobs() }
                 return@withLock true to (pressedKeyInfo?.blockUp == true)
             }
             return@withLock false to false
         }
+        android.util.Log.d("SmartklickDebug", "sendUp: result=$result, isBlocked=$isBlocked")
         if (result) {
             if (!isBlocked) {
+                android.util.Log.d("SmartklickDebug", "sendUp: calling onInputKeyUp for code=${data.code}")
                 keyEventReceiver?.onInputKeyUp(data)
                 lastKeyEventUp = EventData(SystemClock.uptimeMillis(), data)
             } else {

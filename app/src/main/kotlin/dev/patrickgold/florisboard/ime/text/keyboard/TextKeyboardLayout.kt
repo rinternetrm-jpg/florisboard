@@ -19,10 +19,18 @@ package dev.patrickgold.florisboard.ime.text.keyboard
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import dev.patrickgold.florisboard.ime.smartbar.SmartklickVoiceCallback
 import android.view.MotionEvent
 import android.view.animation.AccelerateInterpolator
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +40,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -212,13 +221,19 @@ fun TextKeyboardLayout(
     ) {
         val keyboardWidth = constraints.maxWidth.toFloat()
         val keyboardHeight = constraints.maxHeight.toFloat()
-        val keyMarginH by prefs.keyboard.keySpacingHorizontal.observeAsTransformingState { it.dp.toPx() }
-        val keyMarginV by prefs.keyboard.keySpacingVertical.observeAsTransformingState { it.dp.toPx() }
+        // SMARTKLICK: Observe settings version to trigger recomposition when settings change
+        val settingsVersion by FlorisImeService.smartklickSettingsVersion.collectAsState()
+        // SMARTKLICK: Read key spacing directly from SharedPreferences for immediate effect
+        val smartklickPrefs = context.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+        val keySpacing = smartklickPrefs.getInt("key_spacing", 4)
+        val keyMarginH = (keySpacing / 2f).coerceAtLeast(1f).dp.toPx()
+        val keyMarginV = keySpacing.toFloat().dp.toPx()
+        android.util.Log.d("TextKeyboardLayout", "SMARTKLICK key_spacing=$keySpacing -> H=${keySpacing/2f}dp, V=${keySpacing}dp (v$settingsVersion)")
         val keyboardRowBaseHeight = FlorisImeSizing.keyboardRowBaseHeight
 
         val desiredKey = remember(
             keyboard, keyboardWidth, keyboardHeight, keyMarginH, keyMarginV,
-            keyboardRowBaseHeight, evaluator
+            keyboardRowBaseHeight, evaluator, settingsVersion
         ) {
             TextKey(data = TextKeyData.UNSPECIFIED).also { desiredKey ->
                 desiredKey.touchBounds.apply {
@@ -314,8 +329,9 @@ private fun TextKeyButton(
     desiredKey: TextKey,
     debugShowTouchBoundaries: Boolean,
 ) = with(LocalDensity.current) {
+    val keyCode = key.computedData.code
     val attributes = mapOf(
-        FlorisImeUi.Attr.Code to key.computedData.code,
+        FlorisImeUi.Attr.Code to keyCode,
         FlorisImeUi.Attr.Mode to evaluator.keyboard.mode.toString(),
         FlorisImeUi.Attr.ShiftState to evaluator.state.inputShiftState.toString(),
     )
@@ -327,14 +343,55 @@ private fun TextKeyButton(
     val size = remember(key, desiredKey) {
         key.visibleBounds.size.toDpSize()
     }
-    SnyggBox(
-        FlorisImeUi.Key.elementName,
-        attributes = attributes,
-        selector = selector,
-        modifier = Modifier
-            .requiredSize(size)
-            .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() },
-    ) {
+
+    // SMARTKLICK: Direct color override for K and Mic buttons
+    val isSmartklickKey = keyCode == KeyCode.SMARTKLICK_VOICE || keyCode == KeyCode.SMARTKLICK_CORRECT
+    val isKeyPressed = selector == SnyggSelector.PRESSED
+    // Observe processing state as Compose State
+    val isProcessing by SmartklickVoiceCallback.isProcessingFlow.collectAsState()
+    val smartklickBackground = when {
+        // Orange when pressed OR when processing correction
+        keyCode == KeyCode.SMARTKLICK_CORRECT && (isKeyPressed || isProcessing) -> Color(0xFFFF9800)
+        isSmartklickKey -> Color(0xFF4CAF50) // Green
+        else -> Color.Unspecified
+    }
+
+    if (isSmartklickKey) {
+        // SMARTKLICK: Custom rendering for K and Mic buttons with green background
+        Box(
+            modifier = Modifier
+                .requiredSize(size)
+                .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() }
+                .background(smartklickBackground, shape = RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            key.label?.let { label ->
+                Text(
+                    text = label,
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            key.foregroundImageVector?.let { imageVector ->
+                Icon(
+                    imageVector = imageVector,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+    } else {
+        // Normal key rendering via Snygg
+        SnyggBox(
+            FlorisImeUi.Key.elementName,
+            attributes = attributes,
+            selector = selector,
+            modifier = Modifier
+                .requiredSize(size)
+                .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() },
+        ) {
         val isTelPadKey = key.computedData.type == KeyType.NUMERIC && evaluator.keyboard.mode == KeyboardMode.PHONE
         key.label?.let { label ->
             var customLabel = label
@@ -372,7 +429,8 @@ private fun TextKeyButton(
                 contentDescription = null,
             )
         }
-    }
+        }
+    } // end else (normal key rendering)
     if (debugShowTouchBoundaries) {
         Box(
             modifier = Modifier
@@ -385,7 +443,7 @@ private fun TextKeyButton(
 
 @Suppress("unused_parameter")
 private class TextKeyboardLayoutController(
-    context: Context,
+    private val context: Context,
 ) : SwipeGesture.Listener, GlideTypingGesture.Listener {
     private val prefs by FlorisPreferenceStore
     private val editorInstance by context.editorInstance()
@@ -559,14 +617,9 @@ private class TextKeyboardLayoutController(
                     pointer.hasTriggeredLongPress = true
                     when (key.computedData.code) {
                         KeyCode.SPACE, KeyCode.CJK_SPACE -> {
-                            when (prefs.gestures.spaceBarLongPress.get()) {
-                                SwipeAction.NO_ACTION,
-                                SwipeAction.INSERT_SPACE -> {
-                                }
-                                else -> {
-                                    keyboardManager.executeSwipeAction(prefs.gestures.spaceBarLongPress.get())
-                                }
-                            }
+                            // SMARTKLICK: Long press spacebar - show add keyboard panel
+                            inputFeedbackController?.keyLongPress(key.computedData)
+                            keyboardManager.activeState.isAddKeyboardVisible = true
                             true
                         }
                         KeyCode.SHIFT -> {

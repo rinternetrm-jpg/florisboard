@@ -62,8 +62,15 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
     }
 
     fun keyPress(data: KeyData = TextKeyData.UNSPECIFIED) {
-        if (prefs.inputFeedback.audioFeatKeyPress.get()) performAudioFeedback(data, 1.0)
-        if (prefs.inputFeedback.hapticFeatKeyPress.get()) performHapticFeedback(data, 1.0)
+        // SMARTKLICK: Read directly from SharedPreferences for immediate effect
+        val smartklickPrefs = ims.getSharedPreferences("VoiceKeyboardPrefs", android.content.Context.MODE_PRIVATE)
+        val vibrationEnabled = smartklickPrefs.getBoolean("vibration_enabled", true)
+        val soundEnabled = smartklickPrefs.getBoolean("sound_enabled", false)
+
+        android.util.Log.e("InputFeedback", "keyPress: vibration=$vibrationEnabled, sound=$soundEnabled (from SharedPrefs)")
+
+        if (soundEnabled) performAudioFeedback(data, 1.0)
+        if (vibrationEnabled) performHapticFeedback(data, 1.0)
     }
 
     fun keyLongPress(data: KeyData = TextKeyData.UNSPECIFIED) {
@@ -93,9 +100,7 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
 
     private fun performAudioFeedback(data: KeyData, factor: Double) {
         if (audioManager == null) return
-        if (!prefs.inputFeedback.audioEnabled.get()) return
-        if (prefs.inputFeedback.audioActivationMode.get() ==
-            InputFeedbackActivationMode.RESPECT_SYSTEM_SETTINGS && !systemAudioEnabled) return
+        // SMARTKLICK: Skip JetPref checks - already checked in keyPress() from SharedPrefs
 
         scope.launch {
             val volume = (prefs.inputFeedback.audioVolume.get() * factor) / 100.0
@@ -114,13 +119,12 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
 
     private fun performHapticFeedback(data: KeyData, factor: Double) {
         if (vibrator == null) return
-        if (!prefs.inputFeedback.hapticEnabled.get()) return
-        if (prefs.inputFeedback.hapticActivationMode.get() ==
-            InputFeedbackActivationMode.RESPECT_SYSTEM_SETTINGS && !systemHapticEnabled) return
+        // SMARTKLICK: Skip JetPref checks - already checked in keyPress() from SharedPrefs
 
         scope.launch {
-            if (prefs.inputFeedback.hapticVibrationMode.get() == HapticVibrationMode.USE_HAPTIC_FEEDBACK_INTERFACE) {
-                val view = ims.window?.window?.decorView ?: return@launch
+            // Try haptic feedback interface first
+            val view = ims.window?.window?.decorView
+            if (view != null) {
                 val hfc = if (factor < 1.0 && AndroidVersion.ATLEAST_API27_O_MR1) {
                     HapticFeedbackConstants.TEXT_HANDLE_MOVE
                 } else {
@@ -131,9 +135,9 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
                         HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
                 )
                 if (didPerform) return@launch
-                // If not performed fall back to using the vibrator directly
             }
 
+            // Fallback to vibrator directly
             vibrator.vibrate(
                 duration = prefs.inputFeedback.hapticVibrationDuration.get(),
                 strength = prefs.inputFeedback.hapticVibrationStrength.get(),

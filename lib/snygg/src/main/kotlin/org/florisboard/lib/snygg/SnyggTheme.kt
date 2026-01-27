@@ -166,7 +166,12 @@ private fun SnyggElementRule.isMatchForQuery(
 private fun SnyggAttributes.isMatchForQuery(query: SnyggQueryAttributes): Boolean {
     for ((attrKey, attrValues) in this) {
         val queryValue = query[attrKey]?.toString() ?: return false
-        if (!attrValues.contains(queryValue)) {
+        val matches = attrValues.contains(queryValue)
+        // SMARTKLICK: Debug logging for attribute matching
+        if (attrKey == "code" && (attrValues.contains("-9950") || attrValues.contains("-9951") || queryValue == "-9950" || queryValue == "-9951")) {
+            android.util.Log.d("SmartklickStyle", "Attr match: key=$attrKey, ruleValues=$attrValues, queryValue=$queryValue, matches=$matches")
+        }
+        if (!matches) {
             return false
         }
     }

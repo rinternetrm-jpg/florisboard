@@ -79,6 +79,11 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.devtools.DevtoolsOverlay
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
+import dev.patrickgold.florisboard.ime.smartbar.NativeBar
+import dev.patrickgold.florisboard.ime.smartbar.PredictionBar
+import dev.patrickgold.florisboard.ime.voice.VoiceInputLayout
+import dev.patrickgold.florisboard.ime.core.AddKeyboardPanel
+import dev.patrickgold.florisboard.ime.core.isAddKeyboardShowing
 import dev.patrickgold.florisboard.ime.core.SelectSubtypePanel
 import dev.patrickgold.florisboard.ime.core.isSubtypeSelectionShowing
 import dev.patrickgold.florisboard.ime.editor.EditorRange
@@ -113,7 +118,9 @@ import dev.patrickgold.florisboard.lib.util.debugSummarize
 import dev.patrickgold.florisboard.lib.util.launchActivity
 import dev.patrickgold.jetpref.datastore.model.observeAsState
 import java.lang.ref.WeakReference
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidInternalR
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.isOrientationLandscape
@@ -147,6 +154,15 @@ class FlorisImeService : LifecycleInputMethodService() {
         private val InlineSuggestionUiSmallestSize = Size(0, 0)
         private val InlineSuggestionUiBiggestSize = Size(Int.MAX_VALUE, Int.MAX_VALUE)
 
+        // SMARTKLICK: Settings version counter to trigger recomposition when settings change
+        private val _smartklickSettingsVersion = kotlinx.coroutines.flow.MutableStateFlow(0)
+        val smartklickSettingsVersion: kotlinx.coroutines.flow.StateFlow<Int> = _smartklickSettingsVersion
+
+        fun notifySettingsChanged() {
+            _smartklickSettingsVersion.value++
+            android.util.Log.d("FlorisImeService", "Settings version incremented to ${_smartklickSettingsVersion.value}")
+        }
+
         fun currentInputConnection(): InputConnection? {
             return FlorisImeServiceReference.get()?.currentInputConnection
         }
@@ -156,15 +172,29 @@ class FlorisImeService : LifecycleInputMethodService() {
         }
 
         /**
-         * Hides the IME and launches [FlorisAppActivity].
+         * Hides the IME and launches Smartklick SettingsActivity.
+         * SMARTKLICK: Changed to open app settings instead of FlorisBoard settings
          */
         fun launchSettings() {
             val ims = FlorisImeServiceReference.get() ?: return
             ims.requestHideSelf(0)
-            ims.launchActivity(FlorisAppActivity::class) {
-                it.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+            try {
+                // Use the actual package name (handles .debug suffix)
+                val packageName = ims.packageName
+                val intent = Intent().apply {
+                    setClassName(packageName, "com.romu.voicekeyboard.SettingsActivity")
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
+                ims.startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.e("FlorisImeService", "Failed to launch Smartklick settings, falling back to FlorisBoard", e)
+                ims.launchActivity(FlorisAppActivity::class) {
+                    it.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
             }
         }
 
@@ -271,6 +301,24 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     private val wallpaperChangeReceiver = WallpaperChangeReceiver()
 
+    // SMARTKLICK: BroadcastReceiver for settings changes from Smartklick app
+    private val smartklickSettingsReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val settingName = intent?.getStringExtra("setting") ?: "unknown"
+            android.util.Log.e("FlorisImeService", "=== BROADCAST RECEIVED: $settingName ===")
+            // SMARTKLICK: Notify that settings changed to trigger keyboard recomposition
+            notifySettingsChanged()
+            syncSmartklickKeyboardSettings()
+            // SMARTKLICK: Re-evaluate shift state immediately for auto_caps changes
+            keyboardManager.reevaluateInputShiftState()
+            // SMARTKLICK: Force keyboard view to refresh for key height/spacing changes
+            if (settingName == "key_height" || settingName == "key_spacing") {
+                inputWindowView?.invalidate()
+                inputWindowView?.requestLayout()
+            }
+        }
+    }
+
     init {
         setTheme(R.style.FlorisImeTheme)
     }
@@ -279,6 +327,13 @@ class FlorisImeService : LifecycleInputMethodService() {
         super.onCreate()
         FlorisImeServiceReference = WeakReference(this)
         WindowCompat.setDecorFitsSystemWindows(window.window!!, false)
+
+        // SMARTKLICK: Sync keyboard settings from Smartklick app
+        syncSmartklickKeyboardSettings()
+
+        // SMARTKLICK: Initialize default subtypes for all supported languages on first run
+        initializeSmartklickSubtypes()
+
         subtypeManager.activeSubtypeFlow.collectIn(lifecycleScope) { subtype ->
             val config = Configuration(resources.configuration)
             if (prefs.localization.displayKeyboardLabelsInSubtypeLanguage.get()) {
@@ -298,6 +353,21 @@ class FlorisImeService : LifecycleInputMethodService() {
         }
         @Suppress("DEPRECATION") // We do not retrieve the wallpaper but only listen to changes
         registerReceiver(wallpaperChangeReceiver, IntentFilter(Intent.ACTION_WALLPAPER_CHANGED))
+
+        // SMARTKLICK: Register receiver for settings changes from Smartklick app
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(
+                smartklickSettingsReceiver,
+                IntentFilter("com.romu.voicekeyboard.SETTINGS_CHANGED"),
+                Context.RECEIVER_NOT_EXPORTED
+            )
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            registerReceiver(
+                smartklickSettingsReceiver,
+                IntentFilter("com.romu.voicekeyboard.SETTINGS_CHANGED")
+            )
+        }
     }
 
     override fun onCreateInputView(): View {
@@ -342,8 +412,133 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onDestroy() {
         super.onDestroy()
         unregisterReceiver(wallpaperChangeReceiver)
+        // SMARTKLICK: Unregister settings receiver
+        try {
+            unregisterReceiver(smartklickSettingsReceiver)
+        } catch (e: Exception) {
+            // Receiver might not be registered
+        }
         FlorisImeServiceReference = WeakReference(null)
         inputWindowView = null
+    }
+
+    /**
+     * SMARTKLICK: Sync keyboard settings from Smartklick app SharedPreferences to FlorisBoard JetPref.
+     * This bridges the gap between Smartklick's SharedPreferences and FlorisBoard's JetPref DataStore.
+     */
+    private fun syncSmartklickKeyboardSettings() {
+        lifecycleScope.launch {
+            try {
+                val smartklickPrefs = getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+                android.util.Log.d("FlorisImeService", "=== SYNCING SMARTKLICK SETTINGS ===")
+
+                // Key Height: Smartklick uses px value (34-54, default 42)
+                // FlorisBoard uses percentage factor (default 100)
+                // Map: 42px -> 100%, so factor = (value / 42) * 100
+                val keyHeight = smartklickPrefs.getInt("key_height", 42)
+                val heightFactor = ((keyHeight.toFloat() / 42f) * 100f).toInt().coerceIn(50, 150)
+                prefs.keyboard.heightFactorPortrait.set(heightFactor)
+                prefs.keyboard.heightFactorLandscape.set(heightFactor)
+                android.util.Log.d("FlorisImeService", "Synced key height: $keyHeight px -> $heightFactor%")
+
+                // Key Spacing: Smartklick uses dp value (2-10, default 4)
+                // FlorisBoard uses float dp for vertical (default 5.0f) and horizontal (default 2.0f)
+                val keySpacing = smartklickPrefs.getInt("key_spacing", 4)
+                prefs.keyboard.keySpacingVertical.set(keySpacing.toFloat())
+                prefs.keyboard.keySpacingHorizontal.set((keySpacing / 2f).coerceAtLeast(1f))
+                android.util.Log.d("FlorisImeService", "Synced key spacing: ${keySpacing}dp vertical, ${keySpacing / 2f}dp horizontal")
+
+                // Vibration: Smartklick boolean -> FlorisBoard inputFeedback
+                val vibrationEnabled = smartklickPrefs.getBoolean("vibration_enabled", true)
+                android.util.Log.e("FlorisImeService", "READ from SharedPrefs: vibration_enabled = $vibrationEnabled")
+                prefs.inputFeedback.hapticEnabled.set(vibrationEnabled)
+                prefs.inputFeedback.hapticFeatKeyPress.set(vibrationEnabled)
+                prefs.inputFeedback.hapticFeatKeyLongPress.set(vibrationEnabled)
+                prefs.inputFeedback.hapticFeatKeyRepeatedAction.set(vibrationEnabled)
+                // Verify the value was set
+                val verifyHaptic = prefs.inputFeedback.hapticEnabled.get()
+                val verifyFeat = prefs.inputFeedback.hapticFeatKeyPress.get()
+                android.util.Log.e("FlorisImeService", "VERIFY JetPref: hapticEnabled=$verifyHaptic, hapticFeatKeyPress=$verifyFeat")
+
+                // Sound: Smartklick boolean -> FlorisBoard inputFeedback
+                val soundEnabled = smartklickPrefs.getBoolean("sound_enabled", false)
+                prefs.inputFeedback.audioEnabled.set(soundEnabled)
+                // Also set the specific feature flags
+                prefs.inputFeedback.audioFeatKeyPress.set(soundEnabled)
+                prefs.inputFeedback.audioFeatKeyLongPress.set(soundEnabled)
+                prefs.inputFeedback.audioFeatKeyRepeatedAction.set(soundEnabled)
+                android.util.Log.e("FlorisImeService", "Synced sound: $soundEnabled (audioEnabled + audioFeatKeyPress)")
+
+                // Word Suggestions: Smartklick boolean -> FlorisBoard suggestion.enabled
+                val wordSuggestions = smartklickPrefs.getBoolean("word_suggestions", true)
+                prefs.suggestion.enabled.set(wordSuggestions)
+                android.util.Log.d("FlorisImeService", "Synced word suggestions: $wordSuggestions")
+
+                // Navbar (Smartbar): Smartklick boolean -> FlorisBoard smartbar.enabled
+                val navbarEnabled = smartklickPrefs.getBoolean("navbar_enabled", true)
+                prefs.smartbar.enabled.set(navbarEnabled)
+                android.util.Log.d("FlorisImeService", "Synced navbar/smartbar: $navbarEnabled")
+
+                // Auto Capitalization: Smartklick boolean -> FlorisBoard correction.autoCapitalization
+                val autoCaps = smartklickPrefs.getBoolean("auto_caps", true)
+                prefs.correction.autoCapitalization.set(autoCaps)
+                android.util.Log.d("FlorisImeService", "Synced auto caps: $autoCaps")
+
+                // Double Space Period: Smartklick boolean -> FlorisBoard correction.doubleSpacePeriod
+                val doubleSpace = smartklickPrefs.getBoolean("double_space_period", true)
+                prefs.correction.doubleSpacePeriod.set(doubleSpace)
+                android.util.Log.d("FlorisImeService", "Synced double space period: $doubleSpace")
+
+                android.util.Log.d("FlorisImeService", "=== SYNC COMPLETE ===")
+
+            } catch (e: Exception) {
+                android.util.Log.e("FlorisImeService", "Failed to sync Smartklick keyboard settings", e)
+            }
+        }
+    }
+
+    /**
+     * SMARTKLICK: Initialize keyboard subtype based on onboarding language selection.
+     * Only adds the ONE keyboard that the user selected during onboarding.
+     * Additional keyboards can be added via space bar long press.
+     */
+    private fun initializeSmartklickSubtypes() {
+        val smartklickPrefs = getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+        if (smartklickPrefs.getBoolean("subtypes_initialized", false)) {
+            return // Already initialized
+        }
+
+        lifecycleScope.launch {
+            // Wait a bit for resources to be ready
+            delay(1000)
+
+            try {
+                // Get the selected keyboard tag from onboarding (default: German)
+                val selectedKeyboardTag = smartklickPrefs.getString("selected_keyboard_tag", "de-DE") ?: "de-DE"
+                android.util.Log.d("FlorisImeService", "Initializing keyboard for: $selectedKeyboardTag")
+
+                // Get the subtype presets from resources
+                val presets = keyboardManager.resources.subtypePresets.value ?: return@launch
+
+                // Find and add only the selected keyboard
+                val locale = dev.patrickgold.florisboard.lib.FlorisLocale.fromTag(selectedKeyboardTag)
+                val preset = presets.find { it.locale.languageTag() == selectedKeyboardTag }
+                    ?: presets.find { it.locale.language == locale.language }
+
+                if (preset != null) {
+                    val subtype = preset.toSubtype()
+                    if (subtypeManager.addSubtype(subtype)) {
+                        android.util.Log.d("FlorisImeService", "Added keyboard: $selectedKeyboardTag")
+                        smartklickPrefs.edit().putBoolean("subtypes_initialized", true).apply()
+                    }
+                } else {
+                    android.util.Log.w("FlorisImeService", "No preset found for: $selectedKeyboardTag")
+                }
+
+            } catch (e: Exception) {
+                android.util.Log.e("FlorisImeService", "Failed to initialize keyboard", e)
+            }
+        }
     }
 
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
@@ -360,7 +555,9 @@ class FlorisImeService : LifecycleInputMethodService() {
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
         activeState.batchEdit {
-            if (activeState.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
+            // SMARTKLICK: Also preserve VOICE mode, not just CLIPBOARD
+            if (activeState.imeUiMode != ImeUiMode.VOICE &&
+                (activeState.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get())) {
                 activeState.imeUiMode = ImeUiMode.TEXT
             }
             activeState.isSelectionMode = editorInfo.initialSelection.isSelectionMode
@@ -418,6 +615,8 @@ class FlorisImeService : LifecycleInputMethodService() {
         }
         isWindowShown = true
         inputFeedbackController.updateSystemPrefsState()
+        // SMARTKLICK: Sync keyboard settings when window is shown
+        syncSmartklickKeyboardSettings()
     }
 
     override fun onWindowHidden() {
@@ -532,7 +731,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         outInsets.visibleTopInsets = visibleTopY
         outInsets.touchableInsets = Insets.TOUCHABLE_INSETS_REGION
         val left = 0
-        val top = if (keyboardManager.activeState.isBottomSheetShowing() || keyboardManager.activeState.isSubtypeSelectionShowing()) {
+        val top = if (keyboardManager.activeState.isBottomSheetShowing() || keyboardManager.activeState.isSubtypeSelectionShowing() || keyboardManager.activeState.isAddKeyboardShowing()) {
             0
         } else {
             visibleTopY - if (needAdditionalOverlay) FlorisImeSizing.Static.smartbarHeightPx else 0
@@ -610,6 +809,10 @@ class FlorisImeService : LifecycleInputMethodService() {
     @Composable
     private fun ImeUi() {
         val state by keyboardManager.activeState.collectAsState()
+        // SMARTKLICK: Debug logging for imeUiMode
+        LaunchedEffect(state.imeUiMode) {
+            android.util.Log.d("SmartklickDebug", "ImeUi recomposing with imeUiMode=${state.imeUiMode}")
+        }
         val attributes = mapOf(
             FlorisImeUi.Attr.Mode to state.keyboardMode.toString(),
             FlorisImeUi.Attr.ShiftState to state.inputShiftState.toString(),
@@ -670,15 +873,41 @@ class FlorisImeService : LifecycleInputMethodService() {
                         )
                     }
                     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-                        Box(
+                        androidx.compose.foundation.layout.Column(
                             modifier = Modifier
                                 .weight(keyboardWeight)
                                 .wrapContentHeight(),
                         ) {
-                            when (state.imeUiMode) {
-                                ImeUiMode.TEXT -> TextInputLayout()
-                                ImeUiMode.MEDIA -> MediaInputLayout()
-                                ImeUiMode.CLIPBOARD -> ClipboardInputLayout()
+                            // SMARTKLICK: NativeBar - Shows translation in user's native language
+                            NativeBar()
+
+                            // SMARTKLICK: PredictionBar - GPT word predictions (only in TEXT mode and if enabled)
+                            // Read settings version to trigger recomposition when settings change
+                            val settingsVersion by smartklickSettingsVersion.collectAsState()
+                            val wordSuggestionsEnabled = androidx.compose.runtime.remember(settingsVersion) {
+                                applicationContext.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+                                    .getBoolean("word_suggestions", true)
+                            }
+
+                            if (state.imeUiMode == ImeUiMode.TEXT && wordSuggestionsEnabled) {
+                                PredictionBar()
+                            }
+
+                            Box(
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                // SMARTKLICK: Debug logging for which layout is being rendered
+                                android.util.Log.d("SmartklickDebug", "Rendering layout for imeUiMode=${state.imeUiMode}")
+                                when (state.imeUiMode) {
+                                    ImeUiMode.TEXT -> TextInputLayout()
+                                    ImeUiMode.MEDIA -> MediaInputLayout()
+                                    ImeUiMode.CLIPBOARD -> ClipboardInputLayout()
+                                    ImeUiMode.VOICE -> {
+                                        android.util.Log.d("SmartklickDebug", "About to call VoiceInputLayout()")
+                                        VoiceInputLayout()
+                                        android.util.Log.d("SmartklickDebug", "VoiceInputLayout() returned")
+                                    }
+                                }
                             }
                         }
                     }
@@ -741,13 +970,16 @@ class FlorisImeService : LifecycleInputMethodService() {
             ) {
                 FlorisImeTheme {
                     BottomSheetHostUi(
-                        isShowing = state.isBottomSheetShowing() || state.isSubtypeSelectionShowing(),
+                        isShowing = state.isBottomSheetShowing() || state.isSubtypeSelectionShowing() || state.isAddKeyboardShowing(),
                         onHide = {
                             if (state.isBottomSheetShowing()) {
                                 keyboardManager.activeState.isActionsEditorVisible = false
                             }
                             if (state.isSubtypeSelectionShowing()) {
                                 keyboardManager.activeState.isSubtypeSelectionVisible = false
+                            }
+                            if (state.isAddKeyboardShowing()) {
+                                keyboardManager.activeState.isAddKeyboardVisible = false
                             }
                         },
                     ) {
@@ -756,6 +988,9 @@ class FlorisImeService : LifecycleInputMethodService() {
                         }
                         if (state.isSubtypeSelectionShowing()) {
                             SelectSubtypePanel()
+                        }
+                        if (state.isAddKeyboardShowing()) {
+                            AddKeyboardPanel()
                         }
                     }
                 }

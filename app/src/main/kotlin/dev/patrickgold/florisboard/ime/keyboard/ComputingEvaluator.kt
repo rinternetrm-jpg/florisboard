@@ -120,9 +120,10 @@ private fun computeLanguageDisplayName(locale: FlorisLocale, displayLanguageName
     if (cachedLocale == locale && cachedDisplayLanguageNamesIn == displayLanguageNamesIn) {
         return cachedDisplayName
     }
+    // SMARTKLICK: Only show language name without country on spacebar
     val displayName = when (displayLanguageNamesIn) {
-        DisplayLanguageNamesIn.SYSTEM_LOCALE -> locale.displayName()
-        DisplayLanguageNamesIn.NATIVE_LOCALE -> locale.displayName(locale)
+        DisplayLanguageNamesIn.SYSTEM_LOCALE -> locale.displayLanguage()
+        DisplayLanguageNamesIn.NATIVE_LOCALE -> locale.displayLanguage(locale)
     }
     cachedDisplayNameState = Triple(locale, displayLanguageNamesIn, displayName)
     return displayName
@@ -172,6 +173,9 @@ fun ComputingEvaluator.computeLabel(data: KeyData): String? {
             KeyCode.KESHIDA -> {
                 evaluator.context()?.getString(R.string.key__view_keshida)
             }
+            // SMARTKLICK: Return labels for voice and correct buttons
+            KeyCode.SMARTKLICK_VOICE -> null  // Use icon instead of label
+            KeyCode.SMARTKLICK_CORRECT -> "K"  // Show "K" label
             else -> null
         }
     }
@@ -214,6 +218,13 @@ fun ComputingEvaluator.computeImageVector(data: KeyData): ImageVector? {
         }
         KeyCode.VOICE_INPUT -> {
             Icons.Default.KeyboardVoice
+        }
+        KeyCode.SMARTKLICK_VOICE -> {
+            Icons.Default.KeyboardVoice
+        }
+        KeyCode.SMARTKLICK_CORRECT -> {
+            // K-Button shows "K" text, not an icon - return null to use label
+            null
         }
         KeyCode.IME_HIDE_UI -> {
             Icons.Default.KeyboardHide

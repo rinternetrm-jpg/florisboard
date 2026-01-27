@@ -70,9 +70,9 @@ android {
 }
 
 dependencies {
-    implementation(projects.lib.android)
-    implementation(projects.lib.color)
-    implementation(projects.lib.kotlin)
+    implementation(projects.florisboard.lib.android)
+    implementation(projects.florisboard.lib.color)
+    implementation(projects.florisboard.lib.kotlin)
 
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)

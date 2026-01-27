@@ -23,7 +23,9 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.widget.Toast
 import androidx.core.os.UserManagerCompat
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
@@ -86,6 +88,20 @@ class FlorisApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         FlorisApplicationReference = WeakReference(this)
+
+        // SMARTKLICK: Initialize voice manager
+        Log.d("SmartklickDebug", "FlorisApplication.onCreate() called!")
+
+        // Initialize SmartklickVoiceManager
+        try {
+            val voiceManagerClass = Class.forName("com.romu.voicekeyboard.SmartklickVoiceManager")
+            val initMethod = voiceManagerClass.getMethod("initialize", Context::class.java)
+            initMethod.invoke(voiceManagerClass.kotlin.objectInstance, this)
+            Log.d("SmartklickDebug", "SmartklickVoiceManager initialized via reflection")
+        } catch (e: Exception) {
+            Log.e("SmartklickDebug", "Failed to initialize SmartklickVoiceManager: ${e.message}")
+        }
+
         try {
             Flog.install(
                 context = this,

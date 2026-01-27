@@ -69,7 +69,7 @@ android {
 }
 
 dependencies {
-    implementation(projects.lib.kotlin)
+    implementation(projects.florisboard.lib.kotlin)
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.serialization.json)
 }

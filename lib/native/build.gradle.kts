@@ -48,7 +48,7 @@ android {
         }
 
         ndk {
-            //abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            abiFilters += listOf("arm64-v8a")  // Nur 64-bit ARM (moderne Handys), spart ~5 MB
         }
     }
 
