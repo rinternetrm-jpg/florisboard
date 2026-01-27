@@ -122,25 +122,32 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
         // SMARTKLICK: Skip JetPref checks - already checked in keyPress() from SharedPrefs
 
         scope.launch {
-            // Try haptic feedback interface first
-            val view = ims.window?.window?.decorView
-            if (view != null) {
-                val hfc = if (factor < 1.0 && AndroidVersion.ATLEAST_API27_O_MR1) {
-                    HapticFeedbackConstants.TEXT_HANDLE_MOVE
-                } else {
-                    HapticFeedbackConstants.KEYBOARD_TAP
+            val vibrationMode = prefs.inputFeedback.hapticVibrationMode.get()
+
+            // Only try haptic feedback interface if that mode is selected
+            if (vibrationMode == HapticVibrationMode.USE_HAPTIC_FEEDBACK_INTERFACE) {
+                val view = ims.window?.window?.decorView
+                if (view != null) {
+                    val hfc = if (factor < 1.0 && AndroidVersion.ATLEAST_API27_O_MR1) {
+                        HapticFeedbackConstants.TEXT_HANDLE_MOVE
+                    } else {
+                        HapticFeedbackConstants.KEYBOARD_TAP
+                    }
+                    val didPerform = view.performHapticFeedback(hfc,
+                        HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING or
+                            HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
+                    )
+                    if (didPerform) return@launch
                 }
-                val didPerform = view.performHapticFeedback(hfc,
-                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING or
-                        HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
-                )
-                if (didPerform) return@launch
             }
 
-            // Fallback to vibrator directly
+            // Use vibrator directly (default mode or fallback)
+            val duration = prefs.inputFeedback.hapticVibrationDuration.get()
+            val strength = prefs.inputFeedback.hapticVibrationStrength.get()
+            android.util.Log.d("InputFeedback", "Vibrate: duration=$duration, strength=$strength, factor=$factor, mode=$vibrationMode")
             vibrator.vibrate(
-                duration = prefs.inputFeedback.hapticVibrationDuration.get(),
-                strength = prefs.inputFeedback.hapticVibrationStrength.get(),
+                duration = duration,
+                strength = strength,
                 factor = factor,
             )
         }

@@ -87,6 +87,59 @@
     <string name="quick_action__toggle_autocorrect__tooltip">Autokorrektur umschalten</string>
     <string name="quick_action__voice_input" comment="Please mind the limited available space for the quick action strings">Spracheinga.</string>
     <string name="quick_action__voice_input__tooltip" comment="IME stands for Input Method Editor and is indirectly equivalent to 'keyboard'.">Öffne Anbieter für Spracheingabe</string>
+
+    <!-- Smartbar Aktions-Buttons -->
+    <string name="smartbar__rewrite">Umschreiben</string>
+    <string name="smartbar__answer">Antworten</string>
+    <string name="smartbar__note">Notiz</string>
+    <string name="smartbar__back">Zurück</string>
+
+    <!-- Smartbar Tonalitäten -->
+    <string name="smartbar__tonality_native">Native</string>
+    <string name="smartbar__tonality_private">Privat</string>
+    <string name="smartbar__tonality_casual">Locker</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Profi</string>
+    <string name="smartbar__tonality_funny">Lustig</string>
+
+    <!-- Smartbar Panel-Buttons -->
+    <string name="smartbar__short">Kurz</string>
+    <string name="smartbar__long">Lang</string>
+    <string name="smartbar__new">Neu</string>
+    <string name="smartbar__insert">Einfügen</string>
+
+    <!-- Smartbar Status-Meldungen -->
+    <string name="smartbar__rewriting">Schreibe um…</string>
+    <string name="smartbar__generating_answer">Generiere Antwort…</string>
+    <string name="smartbar__no_text_to_rewrite">Kein Text zum Umschreiben</string>
+    <string name="smartbar__rewrite_failed">Umschreiben fehlgeschlagen</string>
+    <string name="smartbar__no_text_to_insert">Kein Text zum Einfügen</string>
+    <string name="smartbar__inserted">Eingefügt</string>
+    <string name="smartbar__insert_failed">Einfügen fehlgeschlagen</string>
+    <string name="smartbar__connection_lost">Verbindung verloren</string>
+    <string name="smartbar__generate_answer">Antwort generieren</string>
+    <string name="smartbar__detect_message">Nachricht erkennen</string>
+    <string name="smartbar__no_answer_to_insert">Keine Antwort zum Einfügen</string>
+    <string name="smartbar__answer_inserted">Antwort eingefügt</string>
+    <string name="smartbar__answer_failed">Antwort konnte nicht generiert werden</string>
+    <string name="smartbar__error_answering">Fehler beim Generieren</string>
+    <string name="smartbar__error_rewriting">Fehler beim Umschreiben</string>
+    <string name="smartbar__retry_failed">Erneut fehlgeschlagen</string>
+    <string name="smartbar__manager_unavailable">Manager nicht verfügbar</string>
+    <string name="smartbar__recording_cancelled">Aufnahme abgebrochen</string>
+
+    <!-- Smartbar Antwort-Panel -->
+    <string name="smartbar__answer_title">ANTWORTEN</string>
+    <string name="smartbar__paste_message_title">Nachricht kopieren &amp; einfügen:</string>
+    <string name="smartbar__paste_instructions">1. In WhatsApp: Nachricht lange drücken → Kopieren\n\n2. Hier lange drücken → Einfügen\n\n3. \"Antwort generieren\" klicken</string>
+    <string name="smartbar__auto_mode">Automatischer Modus</string>
+    <string name="smartbar__auto_mode_desc">Nachrichten automatisch erkennen</string>
+    <string name="smartbar__auto_active">Automatisch aktiv</string>
+    <string name="smartbar__enable_auto">Aktivieren →</string>
+    <string name="smartbar__paste_message_hint">Füge eine Nachricht in das Textfeld ein!</string>
+    <string name="smartbar__copied_message">Kopierte Nachricht</string>
+    <string name="smartbar__detected_message">Erkannte Nachricht</string>
+
     <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">Einhändig</string>
     <string name="quick_action__one_handed_mode__tooltip">Einhandmodus umschalten</string>
     <string name="quick_action__drag_marker" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Zug-Marker</string>
@@ -925,4 +978,26 @@
         <item quantity="one">{v} Vorschlag</item>
         <item quantity="other">{v} Vorschläge</item>
     </plurals>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Keine Verbindung zum Textfeld</string>
+    <string name="smartbar__open_accessibility_settings">Öffne Einstellungen → Bedienungshilfen</string>
+    <string name="smartbar__notes">Notizen</string>
+    <string name="smartbar__error_notes">Fehler bei Notizen</string>
+    <string name="voice__mic_permission_required">Mikrofon-Berechtigung erforderlich</string>
+    <string name="voice__recording_failed">Aufnahme fehlgeschlagen</string>
+    <string name="voice__no_speech_detected">Keine Sprache erkannt</string>
+    <string name="voice__error">Fehler</string>
+    <string name="voice__translating_to">Übersetze nach</string>
+    <string name="voice__tonality">Tonalität</string>
+    <string name="voice__processing">Wird verarbeitet…</string>
+    <string name="voice__server_error">Server-Fehler</string>
+    <string name="voice__text_inserted">✓ Text eingefügt</string>
+    <string name="voice__tap_to_speak">Tippen zum Sprechen</string>
+    <string name="voice__recording">Aufnahme läuft…</string>
+    <string name="voice__detecting_speech">Sprache wird erkannt…</string>
+    <string name="voice__detecting_and_translating">Sprache wird erkannt und übersetzt…</string>
+    <string name="voice__translate">Übersetzen</string>
+    <string name="keyboard__add_keyboard">Tastatur hinzufügen</string>
+    <string name="nativebar__long_press_minimize">Lang drücken zum Verkleinern</string>
 </resources>

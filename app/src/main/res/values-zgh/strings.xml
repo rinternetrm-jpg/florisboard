@@ -41,4 +41,48 @@
     <!-- Enum label and description strings -->
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">ⴰⵍⵙ ⴰⵔⴰ</string>
+    <string name="smartbar__answer">ⵔⵔ</string>
+    <string name="smartbar__note">ⵜⴰⵡⵉⵏⵙⵜ</string>
+    <string name="smartbar__back">ⴰⵖⵓⵍ</string>
+    <string name="smartbar__tonality_native">ⴰⵖⴰⵔⴰⵏ</string>
+    <string name="smartbar__tonality_private">ⵓⵙⵍⵉⴳ</string>
+    <string name="smartbar__tonality_casual">ⴰⵔⴼⴰⵙ</string>
+    <string name="smartbar__tonality_formal">ⵓⵏⵚⵉⴱ</string>
+    <string name="smartbar__tonality_professional">ⴰⵎⵀⵍⴰⵏ</string>
+    <string name="smartbar__tonality_funny">ⴰⵎⵥⵥⵉⴳ</string>
+    <string name="smartbar__short">ⴰⴳⵣⵣⵓⵍ</string>
+    <string name="smartbar__long">ⴰⵖⵣⵣⴰⴼ</string>
+    <string name="smartbar__new">ⴰⵎⴰⵢⵏⵓ</string>
+    <string name="smartbar__insert">ⵙⵉⴷⴼ</string>
+    <string name="smartbar__rewriting">ⴰⵍⵙ ⵏ ⵜⵉⵔⵔⴰ…</string>
+    <string name="smartbar__generating_answer">ⴰⵙⵎⴷⵢⴰ ⵏ ⵜⵔⴰⵔⵓⵜ…</string>
+    <string name="smartbar__generate_answer">ⵙⵎⴷⵢⴰ ⵜⵔⴰⵔⵓⵜ</string>
+    <string name="smartbar__answer_title">ⵔⵔ</string>
+    <string name="smartbar__auto_mode">ⴰⵙⴽⴰⵔ ⴰⵡⵓⵔⵎⴰⵏ</string>
+    <string name="smartbar__auto_active">ⵉⵔⵎⴷ ⵙ ⵡⴰⴷⴰ</string>
+    <string name="smartbar__enable_auto">ⵙⵔⵎⴷ →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">ⵓⵔ ⵉⵍⵍⵉ ⵓⵣⴷⴰⵢ ⴰⴽⴷ ⵢⵉⴳⵔ ⵏ ⵓⴹⵕⵉⵚ</string>
+    <string name="smartbar__open_accessibility_settings">ⵕⵥⵎ ⵉⵙⵖⴰⵍⵏ → ⵜⴰⵎⵉⴹⵔⵉⵜ</string>
+    <string name="smartbar__notes">ⵜⵉⵡⵉⵏⵉⵙⵉⵏ</string>
+    <string name="smartbar__error_notes">ⵜⴰⵣⴳⴰⵍⵜ ⴳ ⵜⵡⵉⵏⵉⵙⵉⵏ</string>
+    <string name="voice__mic_permission_required">ⵉⵅⵚⵚⴰ ⵜⵓⵔⴰⴳⵜ ⵏ ⵓⵎⵉⴽⵔⵓⴼⵓⵏ</string>
+    <string name="voice__recording_failed">ⵓⵔ ⵉⴷⴷⵉ ⵓⵙⴽⵍⵙ</string>
+    <string name="voice__no_speech_detected">ⵓⵔ ⵉⵜⵜⵓⴼⴰ ⵓⵙⴰⵡⴰⵍ</string>
+    <string name="voice__error">ⵜⴰⵣⴳⴰⵍⵜ</string>
+    <string name="voice__translating_to">ⴰⵙⵓⵖⵍ ⵙ</string>
+    <string name="voice__tonality">ⵜⵓⵏⴰⵍⵉⵜⵜ</string>
+    <string name="voice__processing">ⴰⵙⵎⴷⵢⴰ…</string>
+    <string name="voice__server_error">ⵜⴰⵣⴳⴰⵍⵜ ⵏ ⵓⵏⴰⴼⴰⵡ</string>
+    <string name="voice__text_inserted">✓ ⴰⴹⵕⵉⵚ ⵉⵜⵜⵓⵙⴽⵛⵎ</string>
+    <string name="voice__tap_to_speak">ⴰⴷⵙ ⵉ ⵓⵙⴰⵡⴰⵍ</string>
+    <string name="voice__recording">ⴰⵙⴽⵍⵙ…</string>
+    <string name="voice__detecting_speech">ⴰⵙⵎⵓⵏ ⵏ ⵓⵙⴰⵡⴰⵍ…</string>
+    <string name="voice__detecting_and_translating">ⴰⵙⵎⵓⵏ ⴷ ⵓⵙⵓⵖⵍ…</string>
+    <string name="voice__translate">ⴰⵙⵓⵖⵍ</string>
+    <string name="keyboard__add_keyboard">ⵔⵏⵓ ⵜⴰⵏⴰⵙⵜ</string>
+    <string name="nativebar__long_press_minimize">ⴰⴷⵙ ⵉⵖⵣⵣⵉⴼⵏ ⵉ ⵓⵙⵎⵥⵢⴰⵏ</string>
 </resources>

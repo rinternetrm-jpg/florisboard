@@ -931,4 +931,48 @@
         <item quantity="one">{v} suggeriment</item>
         <item quantity="other">{v} suggeriments</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Reescriu</string>
+    <string name="smartbar__answer">Respon</string>
+    <string name="smartbar__note">Nota</string>
+    <string name="smartbar__back">Enrere</string>
+    <string name="smartbar__tonality_native">Natural</string>
+    <string name="smartbar__tonality_private">Privat</string>
+    <string name="smartbar__tonality_casual">Informal</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Pro</string>
+    <string name="smartbar__tonality_funny">Divertit</string>
+    <string name="smartbar__short">Curt</string>
+    <string name="smartbar__long">Llarg</string>
+    <string name="smartbar__new">Nou</string>
+    <string name="smartbar__insert">Insereix</string>
+    <string name="smartbar__rewriting">Reescrivint…</string>
+    <string name="smartbar__generating_answer">Generant resposta…</string>
+    <string name="smartbar__generate_answer">Genera resposta</string>
+    <string name="smartbar__answer_title">RESPON</string>
+    <string name="smartbar__auto_mode">Mode auto</string>
+    <string name="smartbar__auto_active">Actiu automàticament</string>
+    <string name="smartbar__enable_auto">Activa →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Sense connexió al camp de text</string>
+    <string name="smartbar__open_accessibility_settings">Obriu Configuració → Accessibilitat</string>
+    <string name="smartbar__notes">Notes</string>
+    <string name="smartbar__error_notes">Error de notes</string>
+    <string name="voice__mic_permission_required">Es requereix permís del micròfon</string>
+    <string name="voice__recording_failed">La gravació ha fallat</string>
+    <string name="voice__no_speech_detected">No s\'ha detectat parla</string>
+    <string name="voice__error">Error</string>
+    <string name="voice__translating_to">Traduint a</string>
+    <string name="voice__tonality">Tonalitat</string>
+    <string name="voice__processing">Processant…</string>
+    <string name="voice__server_error">Error del servidor</string>
+    <string name="voice__text_inserted">✓ Text inserit</string>
+    <string name="voice__tap_to_speak">Toca per parlar</string>
+    <string name="voice__recording">Gravant…</string>
+    <string name="voice__detecting_speech">Detectant la parla…</string>
+    <string name="voice__detecting_and_translating">Detectant i traduint…</string>
+    <string name="voice__translate">Tradueix</string>
+    <string name="keyboard__add_keyboard">Afegeix teclat</string>
+    <string name="nativebar__long_press_minimize">Mantingueu premut per minimitzar</string>
 </resources>

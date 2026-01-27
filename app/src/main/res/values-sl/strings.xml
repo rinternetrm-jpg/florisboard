@@ -60,4 +60,48 @@
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Prepiši</string>
+    <string name="smartbar__answer">Odgovori</string>
+    <string name="smartbar__note">Opomba</string>
+    <string name="smartbar__back">Nazaj</string>
+    <string name="smartbar__tonality_native">Naravno</string>
+    <string name="smartbar__tonality_private">Zasebno</string>
+    <string name="smartbar__tonality_casual">Sproščeno</string>
+    <string name="smartbar__tonality_formal">Formalno</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Smešno</string>
+    <string name="smartbar__short">Kratko</string>
+    <string name="smartbar__long">Dolgo</string>
+    <string name="smartbar__new">Novo</string>
+    <string name="smartbar__insert">Vstavi</string>
+    <string name="smartbar__rewriting">Prepisujem…</string>
+    <string name="smartbar__generating_answer">Ustvarjam odgovor…</string>
+    <string name="smartbar__generate_answer">Ustvari odgovor</string>
+    <string name="smartbar__answer_title">ODGOVORI</string>
+    <string name="smartbar__auto_mode">Samodejni način</string>
+    <string name="smartbar__auto_active">Samodejno aktivno</string>
+    <string name="smartbar__enable_auto">Omogoči →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Ni povezave z besedilnim poljem</string>
+    <string name="smartbar__open_accessibility_settings">Odprite Nastavitve → Dostopnost</string>
+    <string name="smartbar__notes">Opombe</string>
+    <string name="smartbar__error_notes">Napaka opomb</string>
+    <string name="voice__mic_permission_required">Potrebno dovoljenje za mikrofon</string>
+    <string name="voice__recording_failed">Snemanje ni uspelo</string>
+    <string name="voice__no_speech_detected">Govor ni bil zaznan</string>
+    <string name="voice__error">Napaka</string>
+    <string name="voice__translating_to">Prevajanje v</string>
+    <string name="voice__tonality">Tonaliteta</string>
+    <string name="voice__processing">Obdelava…</string>
+    <string name="voice__server_error">Napaka strežnika</string>
+    <string name="voice__text_inserted">✓ Besedilo vstavljeno</string>
+    <string name="voice__tap_to_speak">Tapnite za govor</string>
+    <string name="voice__recording">Snemanje…</string>
+    <string name="voice__detecting_speech">Zaznavanje govora…</string>
+    <string name="voice__detecting_and_translating">Zaznavanje in prevajanje…</string>
+    <string name="voice__translate">Prevedi</string>
+    <string name="keyboard__add_keyboard">Dodaj tipkovnico</string>
+    <string name="nativebar__long_press_minimize">Dolg pritisk za pomanjšanje</string>
 </resources>

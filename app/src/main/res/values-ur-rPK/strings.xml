@@ -24,4 +24,48 @@
     <!-- Enum label and description strings -->
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">دوبارہ لکھیں</string>
+    <string name="smartbar__answer">جواب</string>
+    <string name="smartbar__note">نوٹ</string>
+    <string name="smartbar__back">واپس</string>
+    <string name="smartbar__tonality_native">قدرتی</string>
+    <string name="smartbar__tonality_private">نجی</string>
+    <string name="smartbar__tonality_casual">غیر رسمی</string>
+    <string name="smartbar__tonality_formal">رسمی</string>
+    <string name="smartbar__tonality_professional">پیشہ ور</string>
+    <string name="smartbar__tonality_funny">مزاحیہ</string>
+    <string name="smartbar__short">مختصر</string>
+    <string name="smartbar__long">طویل</string>
+    <string name="smartbar__new">نیا</string>
+    <string name="smartbar__insert">داخل کریں</string>
+    <string name="smartbar__rewriting">دوبارہ لکھ رہا ہے…</string>
+    <string name="smartbar__generating_answer">جواب بنا رہا ہے…</string>
+    <string name="smartbar__generate_answer">جواب بنائیں</string>
+    <string name="smartbar__answer_title">جواب</string>
+    <string name="smartbar__auto_mode">خودکار موڈ</string>
+    <string name="smartbar__auto_active">خودکار طور پر فعال</string>
+    <string name="smartbar__enable_auto">← فعال کریں</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">ٹیکسٹ فیلڈ سے کوئی کنکشن نہیں</string>
+    <string name="smartbar__open_accessibility_settings">سیٹنگز کھولیں → ایکسیسبیلیٹی</string>
+    <string name="smartbar__notes">نوٹس</string>
+    <string name="smartbar__error_notes">نوٹس میں خرابی</string>
+    <string name="voice__mic_permission_required">مائیکروفون کی اجازت درکار ہے</string>
+    <string name="voice__recording_failed">ریکارڈنگ ناکام ہوگئی</string>
+    <string name="voice__no_speech_detected">کوئی تقریر نہیں ملی</string>
+    <string name="voice__error">خرابی</string>
+    <string name="voice__translating_to">میں ترجمہ ہو رہا ہے</string>
+    <string name="voice__tonality">لہجہ</string>
+    <string name="voice__processing">پروسیسنگ…</string>
+    <string name="voice__server_error">سرور کی خرابی</string>
+    <string name="voice__text_inserted">✓ متن درج ہوگیا</string>
+    <string name="voice__tap_to_speak">بولنے کے لیے ٹیپ کریں</string>
+    <string name="voice__recording">ریکارڈ ہو رہا ہے…</string>
+    <string name="voice__detecting_speech">تقریر کا پتہ لگایا جا رہا ہے…</string>
+    <string name="voice__detecting_and_translating">پتہ لگانا اور ترجمہ…</string>
+    <string name="voice__translate">ترجمہ کریں</string>
+    <string name="keyboard__add_keyboard">کی بورڈ شامل کریں</string>
+    <string name="nativebar__long_press_minimize">چھوٹا کرنے کے لیے دیر تک دبائیں</string>
 </resources>

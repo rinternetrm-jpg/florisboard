@@ -26,4 +26,48 @@
     <!-- Enum label and description strings -->
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Nee schrieven</string>
+    <string name="smartbar__answer">Antworden</string>
+    <string name="smartbar__note">Notiz</string>
+    <string name="smartbar__back">Torüch</string>
+    <string name="smartbar__tonality_native">Natürlich</string>
+    <string name="smartbar__tonality_private">Privat</string>
+    <string name="smartbar__tonality_casual">Locker</string>
+    <string name="smartbar__tonality_formal">Formell</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Lustig</string>
+    <string name="smartbar__short">Kort</string>
+    <string name="smartbar__long">Lang</string>
+    <string name="smartbar__new">Nee</string>
+    <string name="smartbar__insert">Insetten</string>
+    <string name="smartbar__rewriting">Schriev nee…</string>
+    <string name="smartbar__generating_answer">Maakt Antwort…</string>
+    <string name="smartbar__generate_answer">Antwort maken</string>
+    <string name="smartbar__answer_title">ANTWORDEN</string>
+    <string name="smartbar__auto_mode">Auto-Modus</string>
+    <string name="smartbar__auto_active">Automatisch aktiv</string>
+    <string name="smartbar__enable_auto">Anmaken →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Keen Verbinnung to dat Textfeld</string>
+    <string name="smartbar__open_accessibility_settings">Instellungen öpen → Togang</string>
+    <string name="smartbar__notes">Notizen</string>
+    <string name="smartbar__error_notes">Fehler mit Notizen</string>
+    <string name="voice__mic_permission_required">Mikrofon-Verlööv warrt bruukt</string>
+    <string name="voice__recording_failed">Opnahm is fehlslaan</string>
+    <string name="voice__no_speech_detected">Keen Snacken funnen</string>
+    <string name="voice__error">Fehler</string>
+    <string name="voice__translating_to">Översetten na</string>
+    <string name="voice__tonality">Tonalität</string>
+    <string name="voice__processing">Warrt verarbeit…</string>
+    <string name="voice__server_error">Server-Fehler</string>
+    <string name="voice__text_inserted">✓ Text inföögt</string>
+    <string name="voice__tap_to_speak">Tipp an to snacken</string>
+    <string name="voice__recording">Opnahm löppt…</string>
+    <string name="voice__detecting_speech">Snacken warrt erkennt…</string>
+    <string name="voice__detecting_and_translating">Erkennen un Översetten…</string>
+    <string name="voice__translate">Översetten</string>
+    <string name="keyboard__add_keyboard">Tastatur tofögen</string>
+    <string name="nativebar__long_press_minimize">Lang drücken to verkleinern</string>
 </resources>

@@ -231,4 +231,48 @@
     <!-- Enum label and description strings -->
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Prepiši</string>
+    <string name="smartbar__answer">Odgovori</string>
+    <string name="smartbar__note">Bilješka</string>
+    <string name="smartbar__back">Natrag</string>
+    <string name="smartbar__tonality_native">Prirodno</string>
+    <string name="smartbar__tonality_private">Privatno</string>
+    <string name="smartbar__tonality_casual">Opušteno</string>
+    <string name="smartbar__tonality_formal">Formalno</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Smiješno</string>
+    <string name="smartbar__short">Kratko</string>
+    <string name="smartbar__long">Dugo</string>
+    <string name="smartbar__new">Novo</string>
+    <string name="smartbar__insert">Umetni</string>
+    <string name="smartbar__rewriting">Prepisujem…</string>
+    <string name="smartbar__generating_answer">Stvaram odgovor…</string>
+    <string name="smartbar__generate_answer">Stvori odgovor</string>
+    <string name="smartbar__answer_title">ODGOVORI</string>
+    <string name="smartbar__auto_mode">Auto način</string>
+    <string name="smartbar__auto_active">Automatski aktivno</string>
+    <string name="smartbar__enable_auto">Omogući →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Nema veze s tekstualnim poljem</string>
+    <string name="smartbar__open_accessibility_settings">Otvorite Postavke → Pristupačnost</string>
+    <string name="smartbar__notes">Bilješke</string>
+    <string name="smartbar__error_notes">Greška bilješki</string>
+    <string name="voice__mic_permission_required">Potrebna dozvola za mikrofon</string>
+    <string name="voice__recording_failed">Snimanje nije uspjelo</string>
+    <string name="voice__no_speech_detected">Govor nije otkriven</string>
+    <string name="voice__error">Greška</string>
+    <string name="voice__translating_to">Prevođenje na</string>
+    <string name="voice__tonality">Tonalitet</string>
+    <string name="voice__processing">Obrada…</string>
+    <string name="voice__server_error">Greška poslužitelja</string>
+    <string name="voice__text_inserted">✓ Tekst umetnut</string>
+    <string name="voice__tap_to_speak">Dodirnite za govor</string>
+    <string name="voice__recording">Snimanje…</string>
+    <string name="voice__detecting_speech">Prepoznavanje govora…</string>
+    <string name="voice__detecting_and_translating">Prepoznavanje i prevođenje…</string>
+    <string name="voice__translate">Prevedi</string>
+    <string name="keyboard__add_keyboard">Dodaj tipkovnicu</string>
+    <string name="nativebar__long_press_minimize">Dugi pritisak za smanjenje</string>
 </resources>

@@ -999,4 +999,48 @@
         <item quantity="one">{v} izvēles iespēja</item>
         <item quantity="other">{v} izvēles iespējas</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Pārrakstīt</string>
+    <string name="smartbar__answer">Atbildēt</string>
+    <string name="smartbar__note">Piezīme</string>
+    <string name="smartbar__back">Atpakaļ</string>
+    <string name="smartbar__tonality_native">Dabīgs</string>
+    <string name="smartbar__tonality_private">Privāts</string>
+    <string name="smartbar__tonality_casual">Neformāls</string>
+    <string name="smartbar__tonality_formal">Formāls</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Smieklīgs</string>
+    <string name="smartbar__short">Īss</string>
+    <string name="smartbar__long">Garš</string>
+    <string name="smartbar__new">Jauns</string>
+    <string name="smartbar__insert">Ievietot</string>
+    <string name="smartbar__rewriting">Pārraksta…</string>
+    <string name="smartbar__generating_answer">Veido atbildi…</string>
+    <string name="smartbar__generate_answer">Veidot atbildi</string>
+    <string name="smartbar__answer_title">ATBILDĒT</string>
+    <string name="smartbar__auto_mode">Auto režīms</string>
+    <string name="smartbar__auto_active">Automātiski aktīvs</string>
+    <string name="smartbar__enable_auto">Iespējot →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Nav savienojuma ar teksta lauku</string>
+    <string name="smartbar__open_accessibility_settings">Atveriet Iestatījumi → Pieejamība</string>
+    <string name="smartbar__notes">Piezīmes</string>
+    <string name="smartbar__error_notes">Kļūda ar piezīmēm</string>
+    <string name="voice__mic_permission_required">Nepieciešama mikrofona atļauja</string>
+    <string name="voice__recording_failed">Ierakstīšana neizdevās</string>
+    <string name="voice__no_speech_detected">Runa nav noteikta</string>
+    <string name="voice__error">Kļūda</string>
+    <string name="voice__translating_to">Tulko uz</string>
+    <string name="voice__tonality">Tonalitāte</string>
+    <string name="voice__processing">Apstrādā…</string>
+    <string name="voice__server_error">Servera kļūda</string>
+    <string name="voice__text_inserted">✓ Teksts ievietots</string>
+    <string name="voice__tap_to_speak">Pieskarieties lai runātu</string>
+    <string name="voice__recording">Ieraksta…</string>
+    <string name="voice__detecting_speech">Runas noteikšana…</string>
+    <string name="voice__detecting_and_translating">Noteikšana un tulkošana…</string>
+    <string name="voice__translate">Tulkot</string>
+    <string name="keyboard__add_keyboard">Pievienot tastatūru</string>
+    <string name="nativebar__long_press_minimize">Turiet nospiestu lai minimizētu</string>
 </resources>

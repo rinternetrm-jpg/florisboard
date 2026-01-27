@@ -340,4 +340,48 @@
     <string name="enum__utility_key_action__dynamic_switch_language_emojis" comment="Enum value label">דינמי: מעבר לאימוג׳ים / החלפת שפה</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">כתוב מחדש</string>
+    <string name="smartbar__answer">השב</string>
+    <string name="smartbar__note">הערה</string>
+    <string name="smartbar__back">חזרה</string>
+    <string name="smartbar__tonality_native">טבעי</string>
+    <string name="smartbar__tonality_private">פרטי</string>
+    <string name="smartbar__tonality_casual">לא רשמי</string>
+    <string name="smartbar__tonality_formal">רשמי</string>
+    <string name="smartbar__tonality_professional">מקצועי</string>
+    <string name="smartbar__tonality_funny">מצחיק</string>
+    <string name="smartbar__short">קצר</string>
+    <string name="smartbar__long">ארוך</string>
+    <string name="smartbar__new">חדש</string>
+    <string name="smartbar__insert">הכנס</string>
+    <string name="smartbar__rewriting">כותב מחדש…</string>
+    <string name="smartbar__generating_answer">יוצר תשובה…</string>
+    <string name="smartbar__generate_answer">צור תשובה</string>
+    <string name="smartbar__answer_title">השב</string>
+    <string name="smartbar__auto_mode">מצב אוטומטי</string>
+    <string name="smartbar__auto_active">פעיל אוטומטית</string>
+    <string name="smartbar__enable_auto">← הפעל</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">אין חיבור לשדה הטקסט</string>
+    <string name="smartbar__open_accessibility_settings">פתח הגדרות → נגישות</string>
+    <string name="smartbar__notes">הערות</string>
+    <string name="smartbar__error_notes">שגיאת הערות</string>
+    <string name="voice__mic_permission_required">נדרשת הרשאת מיקרופון</string>
+    <string name="voice__recording_failed">ההקלטה נכשלה</string>
+    <string name="voice__no_speech_detected">לא זוהתה דיבור</string>
+    <string name="voice__error">שגיאה</string>
+    <string name="voice__translating_to">מתרגם ל</string>
+    <string name="voice__tonality">טונליות</string>
+    <string name="voice__processing">מעבד…</string>
+    <string name="voice__server_error">שגיאת שרת</string>
+    <string name="voice__text_inserted">✓ הטקסט הוכנס</string>
+    <string name="voice__tap_to_speak">הקש כדי לדבר</string>
+    <string name="voice__recording">מקליט…</string>
+    <string name="voice__detecting_speech">מזהה דיבור…</string>
+    <string name="voice__detecting_and_translating">מזהה ומתרגם…</string>
+    <string name="voice__translate">תרגם</string>
+    <string name="keyboard__add_keyboard">הוסף מקלדת</string>
+    <string name="nativebar__long_press_minimize">לחץ ארוך למזער</string>
 </resources>

@@ -52,6 +52,25 @@
     <string name="quick_action__toggle_autocorrect" comment="Please mind the limited available space for the quick action strings">تصحیح خودکار</string>
     <string name="quick_action__toggle_autocorrect__tooltip">غیر فعال کردن تصحیح خودکار</string>
     <string name="quick_action__voice_input" comment="Please mind the limited available space for the quick action strings">ورودی صدا</string>
+
+    <!-- Smartbar -->
+    <string name="smartbar__rewrite">بازنویسی</string>
+    <string name="smartbar__answer">پاسخ</string>
+    <string name="smartbar__note">یادداشت</string>
+    <string name="smartbar__back">بازگشت</string>
+    <string name="smartbar__tonality_native">طبیعی</string>
+    <string name="smartbar__tonality_private">خصوصی</string>
+    <string name="smartbar__tonality_casual">غیررسمی</string>
+    <string name="smartbar__tonality_formal">رسمی</string>
+    <string name="smartbar__tonality_professional">حرفه‌ای</string>
+    <string name="smartbar__tonality_funny">خنده‌دار</string>
+    <string name="smartbar__short">کوتاه</string>
+    <string name="smartbar__long">بلند</string>
+    <string name="smartbar__new">جدید</string>
+    <string name="smartbar__insert">درج</string>
+    <string name="smartbar__generate_answer">ایجاد پاسخ</string>
+    <string name="smartbar__answer_title">پاسخ</string>
+
     <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">یک دستی</string>
     <string name="quick_action__noop" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">هیچ کدام</string>
     <string name="quick_action__noop__tooltip" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">هیچ عملی</string>
@@ -354,4 +373,26 @@
     <string name="enum__utility_key_action__dynamic_switch_language_emojis" comment="Enum value label">متغیر: تغییر به شکلک‌ها / تغییر زبان</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">اتصال به فیلد متن وجود ندارد</string>
+    <string name="smartbar__open_accessibility_settings">تنظیمات → دسترسی‌پذیری را باز کنید</string>
+    <string name="smartbar__notes">یادداشت‌ها</string>
+    <string name="smartbar__error_notes">خطای یادداشت‌ها</string>
+    <string name="voice__mic_permission_required">مجوز میکروفون لازم است</string>
+    <string name="voice__recording_failed">ضبط ناموفق بود</string>
+    <string name="voice__no_speech_detected">گفتاری شناسایی نشد</string>
+    <string name="voice__error">خطا</string>
+    <string name="voice__translating_to">در حال ترجمه به</string>
+    <string name="voice__tonality">لحن</string>
+    <string name="voice__processing">در حال پردازش…</string>
+    <string name="voice__server_error">خطای سرور</string>
+    <string name="voice__text_inserted">✓ متن درج شد</string>
+    <string name="voice__tap_to_speak">برای صحبت ضربه بزنید</string>
+    <string name="voice__recording">در حال ضبط…</string>
+    <string name="voice__detecting_speech">در حال تشخیص گفتار…</string>
+    <string name="voice__detecting_and_translating">در حال تشخیص و ترجمه…</string>
+    <string name="voice__translate">ترجمه</string>
+    <string name="keyboard__add_keyboard">افزودن صفحه کلید</string>
+    <string name="nativebar__long_press_minimize">برای کوچک کردن نگه دارید</string>
 </resources>

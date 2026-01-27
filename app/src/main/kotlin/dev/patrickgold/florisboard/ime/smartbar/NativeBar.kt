@@ -7,6 +7,7 @@ package dev.patrickgold.florisboard.ime.smartbar
 
 import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
+import dev.patrickgold.florisboard.R
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 
 private const val TAG = "NativeBar"
 
@@ -271,7 +273,7 @@ fun NativeBar(
 
                 // Hint text
                 Text(
-                    text = "Lang drücken zum Verkleinern",
+                    text = stringResource(R.string.nativebar__long_press_minimize),
                     color = Color(0xFF64748b),
                     fontSize = 11.sp,
                     textAlign = TextAlign.Center,

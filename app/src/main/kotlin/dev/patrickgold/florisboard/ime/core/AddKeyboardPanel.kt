@@ -7,6 +7,7 @@ package dev.patrickgold.florisboard.ime.core
 
 import android.content.Context
 import androidx.compose.foundation.clickable
+import dev.patrickgold.florisboard.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.ime.keyboard.KeyboardState
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -116,7 +118,7 @@ fun AddKeyboardPanel(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(false) {},
-                text = "Tastatur hinzufügen",
+                text = stringResource(R.string.keyboard__add_keyboard),
             )
         }
 

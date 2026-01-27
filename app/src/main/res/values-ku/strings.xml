@@ -420,4 +420,50 @@
         <item quantity="one">{v} hêman</item>
         <item quantity="other">{v} hêman</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Dîsa binivîse</string>
+    <string name="smartbar__answer">Bersiv bide</string>
+    <string name="smartbar__note">Nîşe</string>
+    <string name="smartbar__back">Paş</string>
+    <string name="smartbar__tonality_native">Xwezayî</string>
+    <string name="smartbar__tonality_private">Taybet</string>
+    <string name="smartbar__tonality_casual">Rehet</string>
+    <string name="smartbar__tonality_formal">Fermî</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Pêkenok</string>
+    <string name="smartbar__short">Kurt</string>
+    <string name="smartbar__long">Dirêj</string>
+    <string name="smartbar__new">Nû</string>
+    <string name="smartbar__insert">Têxe</string>
+    <string name="smartbar__rewriting">Dîsa dinivîse…</string>
+    <string name="smartbar__generating_answer">Bersiv çêdike…</string>
+    <string name="smartbar__generate_answer">Bersiv çêke</string>
+    <string name="smartbar__answer_title">BERSIV</string>
+    <string name="smartbar__auto_mode">Moda otomatîk</string>
+    <string name="smartbar__auto_active">Bi otomatîk çalak</string>
+    <string name="smartbar__enable_auto">Çalak bike →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Girêdana bi qada nivîsê re tune</string>
+    <string name="smartbar__open_accessibility_settings">Mîhengan veke → Gihîştinî</string>
+    <string name="smartbar__notes">Têbînî</string>
+    <string name="smartbar__error_notes">Çewtî di têbîniyê de</string>
+    <string name="voice__mic_permission_required">Destûra mîkrofonê hewce ye</string>
+    <string name="voice__recording_failed">Tomarkirin têk çû</string>
+    <string name="voice__no_speech_detected">Axaftin nehat dîtin</string>
+    <string name="voice__error">Çewtî</string>
+    <string name="voice__translating_to">Werger dike bo</string>
+    <string name="voice__tonality">Awaz</string>
+    <string name="voice__processing">Dihê pêvajokirin…</string>
+    <string name="voice__server_error">Çewtiya serverê</string>
+
+    <!-- Voice Input Strings -->
+    <string name="voice__text_inserted">✓ Tekst hat danîn</string>
+    <string name="voice__tap_to_speak">Bide axaftin pêl bike</string>
+    <string name="voice__recording">Tomar dibe…</string>
+    <string name="voice__detecting_speech">Axaftin tê dîtin…</string>
+    <string name="voice__detecting_and_translating">Dîtin û werger…</string>
+    <string name="voice__translate">Wergerîne</string>
+    <string name="keyboard__add_keyboard">Klavyeyê zêde bike</string>
+    <string name="nativebar__long_press_minimize">Bêkirin bo biçûkirin</string>
 </resources>

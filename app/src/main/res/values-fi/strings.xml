@@ -490,4 +490,48 @@
         <item quantity="one">{v} kohde</item>
         <item quantity="other">{v} kohdetta</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Kirjoita uudelleen</string>
+    <string name="smartbar__answer">Vastaa</string>
+    <string name="smartbar__note">Muistiinpano</string>
+    <string name="smartbar__back">Takaisin</string>
+    <string name="smartbar__tonality_native">Luonnollinen</string>
+    <string name="smartbar__tonality_private">Yksityinen</string>
+    <string name="smartbar__tonality_casual">Rento</string>
+    <string name="smartbar__tonality_formal">Muodollinen</string>
+    <string name="smartbar__tonality_professional">Amm.</string>
+    <string name="smartbar__tonality_funny">Hauska</string>
+    <string name="smartbar__short">Lyhyt</string>
+    <string name="smartbar__long">Pitkä</string>
+    <string name="smartbar__new">Uusi</string>
+    <string name="smartbar__insert">Lisää</string>
+    <string name="smartbar__rewriting">Kirjoitetaan uudelleen…</string>
+    <string name="smartbar__generating_answer">Luodaan vastausta…</string>
+    <string name="smartbar__generate_answer">Luo vastaus</string>
+    <string name="smartbar__answer_title">VASTAA</string>
+    <string name="smartbar__auto_mode">Automaattinen tila</string>
+    <string name="smartbar__auto_active">Automaattisesti aktiivinen</string>
+    <string name="smartbar__enable_auto">Ota käyttöön →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Ei yhteyttä tekstikenttään</string>
+    <string name="smartbar__open_accessibility_settings">Avaa Asetukset → Esteettömyys</string>
+    <string name="smartbar__notes">Muistiinpanot</string>
+    <string name="smartbar__error_notes">Muistiinpanovirhe</string>
+    <string name="voice__mic_permission_required">Mikrofonilupa vaaditaan</string>
+    <string name="voice__recording_failed">Nauhoitus epäonnistui</string>
+    <string name="voice__no_speech_detected">Puhetta ei havaittu</string>
+    <string name="voice__error">Virhe</string>
+    <string name="voice__translating_to">Käännetään kielelle</string>
+    <string name="voice__tonality">Sävyisyys</string>
+    <string name="voice__processing">Käsitellään…</string>
+    <string name="voice__server_error">Palvelinvirhe</string>
+    <string name="voice__text_inserted">✓ Teksti lisätty</string>
+    <string name="voice__tap_to_speak">Napauta puhuaksesi</string>
+    <string name="voice__recording">Nauhoitetaan…</string>
+    <string name="voice__detecting_speech">Tunnistetaan puhetta…</string>
+    <string name="voice__detecting_and_translating">Tunnistetaan ja käännetään…</string>
+    <string name="voice__translate">Käännä</string>
+    <string name="keyboard__add_keyboard">Lisää näppäimistö</string>
+    <string name="nativebar__long_press_minimize">Paina pitkään pienentääksesi</string>
 </resources>

@@ -326,4 +326,48 @@
         <item quantity="one">{v} elementu</item>
         <item quantity="other">{v} elementos</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Reescribir</string>
+    <string name="smartbar__answer">Responder</string>
+    <string name="smartbar__note">Nota</string>
+    <string name="smartbar__back">Atrás</string>
+    <string name="smartbar__tonality_native">Natural</string>
+    <string name="smartbar__tonality_private">Priváu</string>
+    <string name="smartbar__tonality_casual">Informal</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Pro</string>
+    <string name="smartbar__tonality_funny">Graciosu</string>
+    <string name="smartbar__short">Curtiu</string>
+    <string name="smartbar__long">Llargu</string>
+    <string name="smartbar__new">Nuevu</string>
+    <string name="smartbar__insert">Inxertar</string>
+    <string name="smartbar__rewriting">Reescribiendo…</string>
+    <string name="smartbar__generating_answer">Xenerando rempuesta…</string>
+    <string name="smartbar__generate_answer">Xenerar rempuesta</string>
+    <string name="smartbar__answer_title">RESPONDER</string>
+    <string name="smartbar__auto_mode">Mou auto</string>
+    <string name="smartbar__auto_active">Activu automáticamente</string>
+    <string name="smartbar__enable_auto">Activar →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Ensin conexón col campu de testu</string>
+    <string name="smartbar__open_accessibility_settings">Abri Axustes → Accesibilidá</string>
+    <string name="smartbar__notes">Notes</string>
+    <string name="smartbar__error_notes">Fallu coles notes</string>
+    <string name="voice__mic_permission_required">Fai falta\'l permisu del micrófonu</string>
+    <string name="voice__recording_failed">Falló la grabación</string>
+    <string name="voice__no_speech_detected">Nun se detectó fala</string>
+    <string name="voice__error">Fallu</string>
+    <string name="voice__translating_to">Traduciendo a</string>
+    <string name="voice__tonality">Tonalidá</string>
+    <string name="voice__processing">Procesando…</string>
+    <string name="voice__server_error">Fallu del sirvidor</string>
+    <string name="voice__text_inserted">✓ Testu inxertáu</string>
+    <string name="voice__tap_to_speak">Toca pa falar</string>
+    <string name="voice__recording">Grabando…</string>
+    <string name="voice__detecting_speech">Deteutando fala…</string>
+    <string name="voice__detecting_and_translating">Deteutando y traduciendo…</string>
+    <string name="voice__translate">Traducir</string>
+    <string name="keyboard__add_keyboard">Añadir tecláu</string>
+    <string name="nativebar__long_press_minimize">Mantén calcáu pa minimizar</string>
 </resources>

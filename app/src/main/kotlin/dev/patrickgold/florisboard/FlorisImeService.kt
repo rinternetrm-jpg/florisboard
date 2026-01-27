@@ -79,8 +79,10 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.devtools.DevtoolsOverlay
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
+import dev.patrickgold.florisboard.ime.smartbar.AnswerState
 import dev.patrickgold.florisboard.ime.smartbar.NativeBar
 import dev.patrickgold.florisboard.ime.smartbar.PredictionBar
+import dev.patrickgold.florisboard.ime.smartbar.RewriteState
 import dev.patrickgold.florisboard.ime.voice.VoiceInputLayout
 import dev.patrickgold.florisboard.ime.core.AddKeyboardPanel
 import dev.patrickgold.florisboard.ime.core.isAddKeyboardShowing
@@ -633,6 +635,9 @@ class FlorisImeService : LifecycleInputMethodService() {
             activeState.isActionsOverflowVisible = false
             activeState.isActionsEditorVisible = false
         }
+        // SMARTKLICK: Reset Umschreiben/Antworten panels when keyboard is hidden
+        RewriteState.reset()
+        AnswerState.reset()
     }
 
     override fun onEvaluateFullscreenMode(): Boolean {
@@ -879,7 +884,10 @@ class FlorisImeService : LifecycleInputMethodService() {
                                 .wrapContentHeight(),
                         ) {
                             // SMARTKLICK: NativeBar - Shows translation in user's native language
-                            NativeBar()
+                            // Hide NativeBar when Answer or Rewrite panel is active
+                            if (!AnswerState.isActive && !RewriteState.isActive) {
+                                NativeBar()
+                            }
 
                             // SMARTKLICK: PredictionBar - GPT word predictions (only in TEXT mode and if enabled)
                             // Read settings version to trigger recomposition when settings change
@@ -923,6 +931,17 @@ class FlorisImeService : LifecycleInputMethodService() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        // SMARTKLICK: Handle back button to close Answer/Rewrite panels
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            if (AnswerState.isActive) {
+                AnswerState.reset()
+                return true
+            }
+            if (RewriteState.isActive) {
+                RewriteState.reset()
+                return true
+            }
+        }
         return keyboardManager.onHardwareKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     }
 

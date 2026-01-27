@@ -767,4 +767,48 @@
         <item quantity="one">{v} sugesto</item>
         <item quantity="other">{v} sugestoj</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Reskribi</string>
+    <string name="smartbar__answer">Respondi</string>
+    <string name="smartbar__note">Noto</string>
+    <string name="smartbar__back">Reen</string>
+    <string name="smartbar__tonality_native">Natura</string>
+    <string name="smartbar__tonality_private">Privata</string>
+    <string name="smartbar__tonality_casual">Neformala</string>
+    <string name="smartbar__tonality_formal">Formala</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Amuza</string>
+    <string name="smartbar__short">Mallonga</string>
+    <string name="smartbar__long">Longa</string>
+    <string name="smartbar__new">Nova</string>
+    <string name="smartbar__insert">Enmeti</string>
+    <string name="smartbar__rewriting">Reskribante…</string>
+    <string name="smartbar__generating_answer">Kreante respondon…</string>
+    <string name="smartbar__generate_answer">Krei respondon</string>
+    <string name="smartbar__answer_title">RESPONDI</string>
+    <string name="smartbar__auto_mode">Aŭtomata reĝimo</string>
+    <string name="smartbar__auto_active">Aŭtomate aktiva</string>
+    <string name="smartbar__enable_auto">Ebligi →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Neniu konekto al teksta kampo</string>
+    <string name="smartbar__open_accessibility_settings">Malfermu Agordojn → Alirebleco</string>
+    <string name="smartbar__notes">Notoj</string>
+    <string name="smartbar__error_notes">Eraro kun notoj</string>
+    <string name="voice__mic_permission_required">Mikrofona permeso bezonata</string>
+    <string name="voice__recording_failed">Registrado malsukcesis</string>
+    <string name="voice__no_speech_detected">Neniu parolado detektita</string>
+    <string name="voice__error">Eraro</string>
+    <string name="voice__translating_to">Tradukante al</string>
+    <string name="voice__tonality">Tonaleco</string>
+    <string name="voice__processing">Prilaborante…</string>
+    <string name="voice__server_error">Servila eraro</string>
+    <string name="voice__text_inserted">✓ Teksto enmetita</string>
+    <string name="voice__tap_to_speak">Tuŝu por paroli</string>
+    <string name="voice__recording">Registrante…</string>
+    <string name="voice__detecting_speech">Detektante paroladon…</string>
+    <string name="voice__detecting_and_translating">Detektante kaj tradukante…</string>
+    <string name="voice__translate">Traduki</string>
+    <string name="keyboard__add_keyboard">Aldoni klavaron</string>
+    <string name="nativebar__long_press_minimize">Longe premu por malgrandigi</string>
 </resources>

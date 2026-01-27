@@ -7,6 +7,7 @@ package dev.patrickgold.florisboard.ime.voice
 
 import android.Manifest
 import android.content.pm.PackageManager
+import dev.patrickgold.florisboard.R
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.VibrationEffect
@@ -46,6 +47,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -75,8 +77,13 @@ import org.florisboard.lib.snygg.ui.SnyggIcon
 import java.io.File
 import java.util.concurrent.TimeUnit
 import org.json.JSONObject
+import dev.patrickgold.florisboard.ime.smartbar.AnswerPanel
+import dev.patrickgold.florisboard.ime.smartbar.AnswerState
 import dev.patrickgold.florisboard.ime.smartbar.NativeBarState
 import dev.patrickgold.florisboard.ime.smartbar.NativeLanguageConfig
+import dev.patrickgold.florisboard.ime.smartbar.PredictionBar
+import dev.patrickgold.florisboard.ime.smartbar.RewritePanel
+import dev.patrickgold.florisboard.ime.smartbar.RewriteState
 
 private const val TAG = "VoiceInputLayout"
 // Use simple HTTP endpoint (like working correction endpoint)
@@ -313,7 +320,7 @@ fun VoiceInputLayout(
     val scope = rememberCoroutineScope()
 
     var voiceState by remember { mutableStateOf(VoiceState.IDLE) }
-    var statusText by remember { mutableStateOf("Tippen zum Sprechen") }
+    var statusText by remember { mutableStateOf(context.getString(R.string.voice__tap_to_speak)) }
     var mediaRecorder by remember { mutableStateOf<MediaRecorder?>(null) }
     var audioFile by remember { mutableStateOf<File?>(null) }
 
@@ -329,9 +336,9 @@ fun VoiceInputLayout(
 
     val httpClient = remember {
         OkHttpClient.Builder()
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.MINUTES)  // 10 min for long translations
+            .writeTimeout(5, TimeUnit.MINUTES)   // 5 min for uploading large audio
             .build()
     }
 
@@ -362,7 +369,7 @@ fun VoiceInputLayout(
         }
         if (!hasAudioPermission()) {
             Log.e(TAG, "No audio permission!")
-            Toast.makeText(context, "Mikrofon-Berechtigung erforderlich", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.voice__mic_permission_required), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -390,13 +397,13 @@ fun VoiceInputLayout(
 
             mediaRecorder = recorder
             voiceState = VoiceState.RECORDING
-            statusText = "Aufnahme läuft..."
+            statusText = context.getString(R.string.voice__recording)
             vibrateLight()
             Log.d(TAG, "Recording started successfully!")
 
         } catch (e: Exception) {
             Log.e(TAG, "Failed to start recording", e)
-            Toast.makeText(context, "Aufnahme fehlgeschlagen: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.voice__recording_failed), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -415,7 +422,7 @@ fun VoiceInputLayout(
             }
             mediaRecorder = null
             voiceState = VoiceState.PROCESSING
-            statusText = "Wird verarbeitet..."
+            statusText = context.getString(R.string.voice__processing)
             vibrateLight()
             Log.d(TAG, "Recording stopped, processing...")
 
@@ -430,7 +437,7 @@ fun VoiceInputLayout(
 
                     val isTranslating = voiceMode == VoiceMode.TRANSLATE && translateTo != null
                     withContext(Dispatchers.Main) {
-                        statusText = if (isTranslating) "Sprache wird erkannt und übersetzt..." else "Sprache wird erkannt..."
+                        statusText = if (isTranslating) context.getString(R.string.voice__detecting_and_translating) else context.getString(R.string.voice__detecting_speech)
                     }
 
                     val base64Audio = Base64.encodeToString(audioBytes, Base64.NO_WRAP)
@@ -445,24 +452,20 @@ fun VoiceInputLayout(
                         put("audio", base64Audio)
                         put("audioFormat", "m4a")
                         put("language", "auto")
-                        put("cleanupLevel", "full")
+                        // SMARTKLICK: Full cleanup for grammar/spelling correction
+                        // But NO style/prompt - that's only for "Umschreiben" button
+                        put("cleanupLevel", "full")  // Automatic grammar/spelling correction
                         put("formatting", true)
-                        put("paragraphs", true)
-                        // Add style object for tonality (matching Smartklick app format)
-                        if (currentTonality != Tonality.PROMPT && currentTonality.description.isNotEmpty()) {
-                            val styleJson = JSONObject().apply {
-                                put("description", currentTonality.description)
-                                put("examples", org.json.JSONArray(currentTonality.examples))
-                            }
-                            put("style", styleJson)
-                            Log.d(TAG, "Tonality style: ${currentTonality.displayName}")
-                        }
+                        put("paragraphs", false)
+                        // NO style parameter - no Native-Flow or tone rewriting
+                        // Umschreiben (rewrite) is done separately when user clicks the button
+                        Log.d(TAG, "Voice transcription: correction only (no style/rewrite)")
                         // Add translation target if in translate mode
                         if (isTranslating) {
                             put("translateTo", translateTo)
                             Log.d(TAG, "Translation mode: translating to $translateTo")
                         }
-                        // Add native language parameters
+                        // Add native language parameters (for translation display only)
                         if (nativeLanguageEnabled && nativeLanguageCode != "de") {
                             put("nativeLanguageEnabled", true)
                             put("nativeLanguage", nativeLanguageCode)
@@ -504,7 +507,7 @@ fun VoiceInputLayout(
                         withContext(Dispatchers.Main) {
                             if (textToInsert.isNotEmpty()) {
                                 FlorisImeService.currentInputConnection()?.commitText(textToInsert, 1)
-                                Toast.makeText(context, "✓ Text eingefügt", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.voice__text_inserted), Toast.LENGTH_SHORT).show()
                                 vibrateLight()
 
                                 // Show NativeBar if native translation is available
@@ -512,19 +515,19 @@ fun VoiceInputLayout(
                                     NativeBarState.show(nativeTranslation, nativeLanguageCode)
                                 }
                             } else {
-                                Toast.makeText(context, "Keine Sprache erkannt", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.voice__no_speech_detected), Toast.LENGTH_SHORT).show()
                             }
                             voiceState = VoiceState.IDLE
-                            statusText = "Tippen zum Sprechen"
+                            statusText = context.getString(R.string.voice__tap_to_speak)
                             // WICHTIG: Bleibt auf Sprachtastatur - nicht zu TEXT wechseln
                             // Benutzer kann manuell zur Tastatur wechseln mit dem Tastatur-Button
                         }
                     } else {
                         Log.e(TAG, "Request failed: ${response.code}, body: $responseBody")
                         withContext(Dispatchers.Main) {
-                            Toast.makeText(context, "Fehler: ${response.code}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.voice__server_error), Toast.LENGTH_SHORT).show()
                             voiceState = VoiceState.IDLE
-                            statusText = "Tippen zum Sprechen"
+                            statusText = context.getString(R.string.voice__tap_to_speak)
                             // Bleibt auf Sprachtastatur auch bei Fehler
                         }
                     }
@@ -532,9 +535,9 @@ fun VoiceInputLayout(
                 } catch (e: Exception) {
                     Log.e(TAG, "Transcription failed", e)
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(context, "Fehler: ${e.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.voice__error), Toast.LENGTH_SHORT).show()
                         voiceState = VoiceState.IDLE
-                        statusText = "Tippen zum Sprechen"
+                        statusText = context.getString(R.string.voice__tap_to_speak)
                         // Bleibt auf Sprachtastatur auch bei Exception
                     }
                     file.delete()
@@ -544,7 +547,7 @@ fun VoiceInputLayout(
         } catch (e: Exception) {
             Log.e(TAG, "Failed to stop recording", e)
             voiceState = VoiceState.IDLE
-            statusText = "Tippen zum Sprechen"
+            statusText = context.getString(R.string.voice__tap_to_speak)
         }
     }
 
@@ -561,7 +564,7 @@ fun VoiceInputLayout(
         audioFile?.delete()
         audioFile = null
         voiceState = VoiceState.IDLE
-        statusText = "Tippen zum Sprechen"
+        statusText = context.getString(R.string.voice__tap_to_speak)
         vibrateLight()
     }
 
@@ -590,39 +593,64 @@ fun VoiceInputLayout(
         modifier = modifier
             .fillMaxWidth()
             .wrapContentHeight()
-            .background(KeyboardBackground)
-            .padding(16.dp),
+            .background(KeyboardBackground),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Mode indicators
-        Row(
-            modifier = Modifier.padding(bottom = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            // Tonality indicator (always show)
-            Text(
-                text = currentTonality.displayName,
-                color = currentTonality.color,
-                fontSize = 12.sp,
-            )
-            // Translation indicator
-            if (voiceMode == VoiceMode.TRANSLATE && translateTo != null) {
-                Text(
-                    text = "→ ${LANGUAGES.find { it.code == translateTo }?.flag ?: ""} ${translateTo?.uppercase()}",
-                    color = SmartklickGreen,
-                    fontSize = 12.sp,
-                )
-            }
-        }
+        // SMARTKLICK: Smartbar at top (same as text keyboard)
+        PredictionBar()
 
-        // Status Text
-        Text(
-            text = statusText,
-            color = SubTextColor,
-            fontSize = 16.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
+        // Show RewritePanel, AnswerPanel or Voice Recording UI
+        if (RewriteState.isActive) {
+            // Rewrite Panel replaces voice recording
+            RewritePanel(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            )
+        } else if (AnswerState.isActive) {
+            // Answer Panel replaces voice recording
+            AnswerPanel(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            )
+        } else {
+            // Voice Recording UI
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // Mode indicators
+                Row(
+                    modifier = Modifier.padding(bottom = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    // Tonality indicator (always show)
+                    Text(
+                        text = currentTonality.displayName,
+                        color = currentTonality.color,
+                        fontSize = 12.sp,
+                    )
+                    // Translation indicator
+                    if (voiceMode == VoiceMode.TRANSLATE && translateTo != null) {
+                        Text(
+                            text = "→ ${LANGUAGES.find { it.code == translateTo }?.flag ?: ""} ${translateTo?.uppercase()}",
+                            color = SmartklickGreen,
+                            fontSize = 12.sp,
+                        )
+                    }
+                }
+
+                // Status Text
+                Text(
+                    text = statusText,
+                    color = SubTextColor,
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
 
         // Language Selector (when visible)
         if (showLanguageSelector) {
@@ -656,7 +684,7 @@ fun VoiceInputLayout(
                             translateTo = lang.code
                             showLanguageSelector = false
                             vibrateLight()
-                            Toast.makeText(context, "Übersetze nach ${lang.name}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "${context.getString(R.string.voice__translating_to)} ${lang.name}", Toast.LENGTH_SHORT).show()
                         }
                     )
                 }
@@ -681,7 +709,7 @@ fun VoiceInputLayout(
                             currentTonality = tonality
                             showTonalitySelector = false
                             vibrateLight()
-                            Toast.makeText(context, "Tonalität: ${tonality.displayName}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "${context.getString(R.string.voice__tonality)}: ${tonality.displayName}", Toast.LENGTH_SHORT).show()
                         }
                     )
                 }
@@ -790,7 +818,7 @@ fun VoiceInputLayout(
             )
             ActionIcon(
                 icon = Icons.Default.Translate,
-                label = if (voiceMode == VoiceMode.TRANSLATE) "🌍 ${translateTo ?: "?"}" else "Übersetzen",
+                label = if (voiceMode == VoiceMode.TRANSLATE) "🌍 ${translateTo ?: "?"}" else stringResource(R.string.voice__translate),
                 isActive = voiceMode == VoiceMode.TRANSLATE,
                 onClick = {
                     Log.d(TAG, "Translate button clicked!")
@@ -822,7 +850,9 @@ fun VoiceInputLayout(
                 }
             )
         }
-    }
+            } // End of voice recording inner Column
+        } // End of else block (RewriteState.isActive)
+    } // End of outer Column
 }
 
 @Composable

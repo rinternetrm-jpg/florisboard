@@ -864,4 +864,48 @@
         <item quantity="one">{v} candidato</item>
         <item quantity="other">{v} candidatos</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Reescrever</string>
+    <string name="smartbar__answer">Responder</string>
+    <string name="smartbar__note">Nota</string>
+    <string name="smartbar__back">Voltar</string>
+    <string name="smartbar__tonality_native">Natural</string>
+    <string name="smartbar__tonality_private">Privado</string>
+    <string name="smartbar__tonality_casual">Casual</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Pro</string>
+    <string name="smartbar__tonality_funny">Engraçado</string>
+    <string name="smartbar__short">Curto</string>
+    <string name="smartbar__long">Longo</string>
+    <string name="smartbar__new">Novo</string>
+    <string name="smartbar__insert">Inserir</string>
+    <string name="smartbar__rewriting">Reescrevendo…</string>
+    <string name="smartbar__generating_answer">Gerando resposta…</string>
+    <string name="smartbar__generate_answer">Gerar resposta</string>
+    <string name="smartbar__answer_title">RESPONDER</string>
+    <string name="smartbar__auto_mode">Modo auto</string>
+    <string name="smartbar__auto_active">Ativo automaticamente</string>
+    <string name="smartbar__enable_auto">Ativar →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Sem conexão com o campo de texto</string>
+    <string name="smartbar__open_accessibility_settings">Abrir Configurações → Acessibilidade</string>
+    <string name="smartbar__notes">Notas</string>
+    <string name="smartbar__error_notes">Erro com as notas</string>
+    <string name="voice__mic_permission_required">Permissão de microfone necessária</string>
+    <string name="voice__recording_failed">Gravação falhou</string>
+    <string name="voice__no_speech_detected">Nenhuma fala detectada</string>
+    <string name="voice__error">Erro</string>
+    <string name="voice__translating_to">Traduzindo para</string>
+    <string name="voice__tonality">Tonalidade</string>
+    <string name="voice__processing">Processando…</string>
+    <string name="voice__server_error">Erro do servidor</string>
+    <string name="voice__text_inserted">✓ Texto inserido</string>
+    <string name="voice__tap_to_speak">Toque para falar</string>
+    <string name="voice__recording">Gravando…</string>
+    <string name="voice__detecting_speech">Detectando fala…</string>
+    <string name="voice__detecting_and_translating">Detectando e traduzindo…</string>
+    <string name="voice__translate">Traduzir</string>
+    <string name="keyboard__add_keyboard">Adicionar teclado</string>
+    <string name="nativebar__long_press_minimize">Mantenha pressionado para minimizar</string>
 </resources>

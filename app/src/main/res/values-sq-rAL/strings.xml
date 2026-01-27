@@ -93,4 +93,48 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Opsion i rekomanduar. Metoda fshehurazi do të jetë dinamikisht e aktivizuar ose e çaktivizuar, nëpermjet opsioneve të kaluara të aplikacionit target ose duke i ndezur manualisht ato nëpërmjet aksioneve të shpejta të fshurazi në Smartbar.</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Rishkruaj</string>
+    <string name="smartbar__answer">Përgjigju</string>
+    <string name="smartbar__note">Shënim</string>
+    <string name="smartbar__back">Prapa</string>
+    <string name="smartbar__tonality_native">Natyral</string>
+    <string name="smartbar__tonality_private">Privat</string>
+    <string name="smartbar__tonality_casual">Joformal</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Qesharak</string>
+    <string name="smartbar__short">Shkurt</string>
+    <string name="smartbar__long">Gjatë</string>
+    <string name="smartbar__new">E re</string>
+    <string name="smartbar__insert">Fut</string>
+    <string name="smartbar__rewriting">Duke rishkruar…</string>
+    <string name="smartbar__generating_answer">Duke gjeneruar përgjigje…</string>
+    <string name="smartbar__generate_answer">Gjenero përgjigje</string>
+    <string name="smartbar__answer_title">PËRGJIGJU</string>
+    <string name="smartbar__auto_mode">Regjimi auto</string>
+    <string name="smartbar__auto_active">Aktiv automatikisht</string>
+    <string name="smartbar__enable_auto">Aktivizo →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Nuk ka lidhje me fushën e tekstit</string>
+    <string name="smartbar__open_accessibility_settings">Hap Cilësimet → Aksesueshmëria</string>
+    <string name="smartbar__notes">Shënime</string>
+    <string name="smartbar__error_notes">Gabim me shënimet</string>
+    <string name="voice__mic_permission_required">Kërkohet leje për mikrofonin</string>
+    <string name="voice__recording_failed">Regjistrimi dështoi</string>
+    <string name="voice__no_speech_detected">Nuk u zbulua fjalim</string>
+    <string name="voice__error">Gabim</string>
+    <string name="voice__translating_to">Duke përkthyer në</string>
+    <string name="voice__tonality">Tonaliteti</string>
+    <string name="voice__processing">Duke përpunuar…</string>
+    <string name="voice__server_error">Gabim i serverit</string>
+    <string name="voice__text_inserted">✓ Teksti u vendos</string>
+    <string name="voice__tap_to_speak">Prekni për të folur</string>
+    <string name="voice__recording">Duke regjistruar…</string>
+    <string name="voice__detecting_speech">Duke zbuluar fjalimin…</string>
+    <string name="voice__detecting_and_translating">Duke zbuluar dhe përkthyer…</string>
+    <string name="voice__translate">Përkthe</string>
+    <string name="keyboard__add_keyboard">Shto tastierë</string>
+    <string name="nativebar__long_press_minimize">Shtypni gjatë për të minimizuar</string>
 </resources>

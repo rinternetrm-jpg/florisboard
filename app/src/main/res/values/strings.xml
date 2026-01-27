@@ -97,6 +97,81 @@
     <string name="quick_action__voice_input__tooltip" comment="IME stands for Input Method Editor and is indirectly equivalent to 'keyboard'.">Open voice input provider</string>
     <string name="quick_action__smartklick_voice" comment="Smartklick Voice Recording">Smartklick</string>
     <string name="quick_action__smartklick_voice__tooltip">Start Smartklick voice recording</string>
+
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Rewrite</string>
+    <string name="smartbar__answer">Answer</string>
+    <string name="smartbar__note">Note</string>
+    <string name="smartbar__back">Back</string>
+
+    <!-- Smartbar Tonalities -->
+    <string name="smartbar__tonality_native">Native</string>
+    <string name="smartbar__tonality_private">Private</string>
+    <string name="smartbar__tonality_casual">Casual</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Pro</string>
+    <string name="smartbar__tonality_funny">Funny</string>
+
+    <!-- Smartbar Panel Buttons -->
+    <string name="smartbar__short">Short</string>
+    <string name="smartbar__long">Long</string>
+    <string name="smartbar__new">New</string>
+    <string name="smartbar__insert">Insert</string>
+
+    <!-- Smartbar Status Messages -->
+    <string name="smartbar__rewriting">Rewriting…</string>
+    <string name="smartbar__generating_answer">Generating answer…</string>
+    <string name="smartbar__no_text_to_rewrite">No text to rewrite</string>
+    <string name="smartbar__rewrite_failed">Rewrite failed</string>
+    <string name="smartbar__no_text_to_insert">No text to insert</string>
+    <string name="smartbar__inserted">Inserted</string>
+    <string name="smartbar__insert_failed">Insert failed</string>
+    <string name="smartbar__connection_lost">Connection lost</string>
+    <string name="smartbar__generate_answer">Generate answer</string>
+    <string name="smartbar__detect_message">Detect message</string>
+    <string name="smartbar__no_answer_to_insert">No answer to insert</string>
+    <string name="smartbar__answer_inserted">Answer inserted</string>
+    <string name="smartbar__answer_failed">Could not generate answer</string>
+    <string name="smartbar__error_answering">Error generating answer</string>
+    <string name="smartbar__error_rewriting">Error rewriting</string>
+    <string name="smartbar__retry_failed">Retry failed</string>
+    <string name="smartbar__manager_unavailable">Manager unavailable</string>
+    <string name="smartbar__recording_cancelled">Recording cancelled</string>
+
+    <!-- Smartbar Answer Panel -->
+    <string name="smartbar__answer_title">ANSWER</string>
+    <string name="smartbar__paste_message_title">Copy &amp; paste message:</string>
+    <string name="smartbar__paste_instructions">1. In WhatsApp: Long press message → Copy\n\n2. Long press here → Paste\n\n3. Click \"Generate answer\"</string>
+    <string name="smartbar__auto_mode">Automatic mode</string>
+    <string name="smartbar__auto_mode_desc">Detect messages automatically</string>
+    <string name="smartbar__auto_active">Automatically active</string>
+    <string name="smartbar__enable_auto">Enable →</string>
+    <string name="smartbar__paste_message_hint">Paste a message in the text field!</string>
+    <string name="smartbar__copied_message">Copied message</string>
+    <string name="smartbar__detected_message">Detected message</string>
+    <string name="smartbar__no_connection">No connection to text field</string>
+    <string name="smartbar__open_accessibility_settings">Open Settings → Accessibility</string>
+    <string name="smartbar__notes">Notes</string>
+    <string name="smartbar__error_notes">Error with notes</string>
+
+    <!-- Voice Input Strings -->
+    <string name="voice__mic_permission_required">Microphone permission required</string>
+    <string name="voice__recording_failed">Recording failed</string>
+    <string name="voice__no_speech_detected">No speech detected</string>
+    <string name="voice__error">Error</string>
+    <string name="voice__translating_to">Translating to</string>
+    <string name="voice__tonality">Tonality</string>
+    <string name="voice__processing">Processing…</string>
+    <string name="voice__server_error">Server error</string>
+    <string name="voice__text_inserted">✓ Text inserted</string>
+    <string name="voice__tap_to_speak">Tap to speak</string>
+    <string name="voice__recording">Recording…</string>
+    <string name="voice__detecting_speech">Detecting speech…</string>
+    <string name="voice__detecting_and_translating">Detecting speech and translating…</string>
+    <string name="voice__translate">Translate</string>
+    <string name="keyboard__add_keyboard">Add keyboard</string>
+    <string name="nativebar__long_press_minimize">Long press to minimize</string>
+
     <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">One-handed</string>
     <string name="quick_action__one_handed_mode__tooltip">Toggle one-handed mode</string>
     <string name="quick_action__drag_marker" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Drag marker</string>

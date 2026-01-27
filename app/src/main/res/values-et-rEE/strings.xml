@@ -97,4 +97,48 @@
     <!-- Enum label and description strings -->
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Kirjuta ümber</string>
+    <string name="smartbar__answer">Vasta</string>
+    <string name="smartbar__note">Märkus</string>
+    <string name="smartbar__back">Tagasi</string>
+    <string name="smartbar__tonality_native">Loomulik</string>
+    <string name="smartbar__tonality_private">Privaatne</string>
+    <string name="smartbar__tonality_casual">Vaba</string>
+    <string name="smartbar__tonality_formal">Formaalne</string>
+    <string name="smartbar__tonality_professional">Prof.</string>
+    <string name="smartbar__tonality_funny">Naljakas</string>
+    <string name="smartbar__short">Lühike</string>
+    <string name="smartbar__long">Pikk</string>
+    <string name="smartbar__new">Uus</string>
+    <string name="smartbar__insert">Sisesta</string>
+    <string name="smartbar__rewriting">Kirjutan ümber…</string>
+    <string name="smartbar__generating_answer">Loon vastust…</string>
+    <string name="smartbar__generate_answer">Loo vastus</string>
+    <string name="smartbar__answer_title">VASTA</string>
+    <string name="smartbar__auto_mode">Automaatrežiim</string>
+    <string name="smartbar__auto_active">Automaatselt aktiivne</string>
+    <string name="smartbar__enable_auto">Luba →</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">Ühendus tekstiväljaga puudub</string>
+    <string name="smartbar__open_accessibility_settings">Ava Seaded → Juurdepääsetavus</string>
+    <string name="smartbar__notes">Märkmed</string>
+    <string name="smartbar__error_notes">Viga märkmetega</string>
+    <string name="voice__mic_permission_required">Mikrofoni luba on vajalik</string>
+    <string name="voice__recording_failed">Salvestamine ebaõnnestus</string>
+    <string name="voice__no_speech_detected">Kõnet ei tuvastatud</string>
+    <string name="voice__error">Viga</string>
+    <string name="voice__translating_to">Tõlgib keelde</string>
+    <string name="voice__tonality">Tonaalsus</string>
+    <string name="voice__processing">Töötlemine…</string>
+    <string name="voice__server_error">Serveri viga</string>
+    <string name="voice__text_inserted">✓ Tekst sisestatud</string>
+    <string name="voice__tap_to_speak">Puuduta rääkimiseks</string>
+    <string name="voice__recording">Salvestab…</string>
+    <string name="voice__detecting_speech">Kõne tuvastamine…</string>
+    <string name="voice__detecting_and_translating">Tuvastamine ja tõlkimine…</string>
+    <string name="voice__translate">Tõlgi</string>
+    <string name="keyboard__add_keyboard">Lisa klaviatuur</string>
+    <string name="nativebar__long_press_minimize">Minimeerimiseks vajutage pikalt</string>
 </resources>

@@ -1010,4 +1010,48 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <plurals name="unit__candidates__written">
         <item quantity="other">Kandidat {v}</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Tulis Ulang</string>
+    <string name="smartbar__answer">Jawab</string>
+    <string name="smartbar__note">Catatan</string>
+    <string name="smartbar__back">Kembali</string>
+    <string name="smartbar__tonality_native">Alami</string>
+    <string name="smartbar__tonality_private">Pribadi</string>
+    <string name="smartbar__tonality_casual">Santai</string>
+    <string name="smartbar__tonality_formal">Formal</string>
+    <string name="smartbar__tonality_professional">Pro</string>
+    <string name="smartbar__tonality_funny">Lucu</string>
+    <string name="smartbar__short">Pendek</string>
+    <string name="smartbar__long">Panjang</string>
+    <string name="smartbar__new">Baru</string>
+    <string name="smartbar__insert">Sisipkan</string>
+    <string name="smartbar__rewriting">Menulis ulang…</string>
+    <string name="smartbar__generating_answer">Membuat jawaban…</string>
+    <string name="smartbar__generate_answer">Buat jawaban</string>
+    <string name="smartbar__answer_title">JAWAB</string>
+    <string name="smartbar__auto_mode">Mode otomatis</string>
+    <string name="smartbar__auto_active">Aktif otomatis</string>
+    <string name="smartbar__enable_auto">Aktifkan →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Tidak ada koneksi ke kolom teks</string>
+    <string name="smartbar__open_accessibility_settings">Buka Pengaturan → Aksesibilitas</string>
+    <string name="smartbar__notes">Catatan</string>
+    <string name="smartbar__error_notes">Kesalahan catatan</string>
+    <string name="voice__mic_permission_required">Izin mikrofon diperlukan</string>
+    <string name="voice__recording_failed">Perekaman gagal</string>
+    <string name="voice__no_speech_detected">Tidak ada ucapan terdeteksi</string>
+    <string name="voice__error">Kesalahan</string>
+    <string name="voice__translating_to">Menerjemahkan ke</string>
+    <string name="voice__tonality">Tonalitas</string>
+    <string name="voice__processing">Memproses…</string>
+    <string name="voice__server_error">Kesalahan server</string>
+    <string name="voice__text_inserted">✓ Teks disisipkan</string>
+    <string name="voice__tap_to_speak">Ketuk untuk berbicara</string>
+    <string name="voice__recording">Merekam…</string>
+    <string name="voice__detecting_speech">Mendeteksi ucapan…</string>
+    <string name="voice__detecting_and_translating">Mendeteksi dan menerjemahkan…</string>
+    <string name="voice__translate">Terjemahkan</string>
+    <string name="keyboard__add_keyboard">Tambah keyboard</string>
+    <string name="nativebar__long_press_minimize">Tekan lama untuk memperkecil</string>
 </resources>

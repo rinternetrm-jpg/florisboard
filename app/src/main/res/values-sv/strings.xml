@@ -108,4 +108,48 @@
     <string name="enum__theme_mode__follow_time" comment="Enum value label">Följ tid</string>
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Skriv om</string>
+    <string name="smartbar__answer">Svara</string>
+    <string name="smartbar__note">Anteckning</string>
+    <string name="smartbar__back">Tillbaka</string>
+    <string name="smartbar__tonality_native">Naturlig</string>
+    <string name="smartbar__tonality_private">Privat</string>
+    <string name="smartbar__tonality_casual">Avslappnad</string>
+    <string name="smartbar__tonality_formal">Formell</string>
+    <string name="smartbar__tonality_professional">Proffs</string>
+    <string name="smartbar__tonality_funny">Rolig</string>
+    <string name="smartbar__short">Kort</string>
+    <string name="smartbar__long">Lång</string>
+    <string name="smartbar__new">Ny</string>
+    <string name="smartbar__insert">Infoga</string>
+    <string name="smartbar__rewriting">Skriver om…</string>
+    <string name="smartbar__generating_answer">Genererar svar…</string>
+    <string name="smartbar__generate_answer">Generera svar</string>
+    <string name="smartbar__answer_title">SVARA</string>
+    <string name="smartbar__auto_mode">Auto-läge</string>
+    <string name="smartbar__auto_active">Automatiskt aktiv</string>
+    <string name="smartbar__enable_auto">Aktivera →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Ingen anslutning till textfältet</string>
+    <string name="smartbar__open_accessibility_settings">Öppna Inställningar → Tillgänglighet</string>
+    <string name="smartbar__notes">Anteckningar</string>
+    <string name="smartbar__error_notes">Anteckningsfel</string>
+    <string name="voice__mic_permission_required">Mikrofonbehörighet krävs</string>
+    <string name="voice__recording_failed">Inspelning misslyckades</string>
+    <string name="voice__no_speech_detected">Inget tal upptäcktes</string>
+    <string name="voice__error">Fel</string>
+    <string name="voice__translating_to">Översätter till</string>
+    <string name="voice__tonality">Tonalitet</string>
+    <string name="voice__processing">Bearbetar…</string>
+    <string name="voice__server_error">Serverfel</string>
+    <string name="voice__text_inserted">✓ Text infogad</string>
+    <string name="voice__tap_to_speak">Tryck för att tala</string>
+    <string name="voice__recording">Spelar in…</string>
+    <string name="voice__detecting_speech">Upptäcker tal…</string>
+    <string name="voice__detecting_and_translating">Upptäcker och översätter…</string>
+    <string name="voice__translate">Översätt</string>
+    <string name="keyboard__add_keyboard">Lägg till tangentbord</string>
+    <string name="nativebar__long_press_minimize">Håll nedtryckt för att minimera</string>
 </resources>

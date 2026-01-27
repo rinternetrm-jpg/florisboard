@@ -433,4 +433,48 @@
         <item quantity="one">{v} στοιχείο</item>
         <item quantity="other">{v} στοιχεία</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">Ξαναγράψε</string>
+    <string name="smartbar__answer">Απάντηση</string>
+    <string name="smartbar__note">Σημείωση</string>
+    <string name="smartbar__back">Πίσω</string>
+    <string name="smartbar__tonality_native">Φυσικό</string>
+    <string name="smartbar__tonality_private">Ιδιωτικό</string>
+    <string name="smartbar__tonality_casual">Ανεπίσημο</string>
+    <string name="smartbar__tonality_formal">Επίσημο</string>
+    <string name="smartbar__tonality_professional">Επαγ.</string>
+    <string name="smartbar__tonality_funny">Αστείο</string>
+    <string name="smartbar__short">Σύντομο</string>
+    <string name="smartbar__long">Μακρύ</string>
+    <string name="smartbar__new">Νέο</string>
+    <string name="smartbar__insert">Εισαγωγή</string>
+    <string name="smartbar__rewriting">Ξαναγραφή…</string>
+    <string name="smartbar__generating_answer">Δημιουργία απάντησης…</string>
+    <string name="smartbar__generate_answer">Δημιουργία απάντησης</string>
+    <string name="smartbar__answer_title">ΑΠΑΝΤΗΣΗ</string>
+    <string name="smartbar__auto_mode">Αυτόματη λειτουργία</string>
+    <string name="smartbar__auto_active">Αυτόματα ενεργό</string>
+    <string name="smartbar__enable_auto">Ενεργοποίηση →</string>
+
+    <!-- Toast Messages -->
+    <string name="smartbar__no_connection">Δεν υπάρχει σύνδεση με το πεδίο κειμένου</string>
+    <string name="smartbar__open_accessibility_settings">Ανοίξτε Ρυθμίσεις → Προσβασιμότητα</string>
+    <string name="smartbar__notes">Σημειώσεις</string>
+    <string name="smartbar__error_notes">Σφάλμα σημειώσεων</string>
+    <string name="voice__mic_permission_required">Απαιτείται άδεια μικροφώνου</string>
+    <string name="voice__recording_failed">Η εγγραφή απέτυχε</string>
+    <string name="voice__no_speech_detected">Δεν ανιχνεύθηκε ομιλία</string>
+    <string name="voice__error">Σφάλμα</string>
+    <string name="voice__translating_to">Μετάφραση σε</string>
+    <string name="voice__tonality">Τονικότητα</string>
+    <string name="voice__processing">Επεξεργασία…</string>
+    <string name="voice__server_error">Σφάλμα διακομιστή</string>
+    <string name="voice__text_inserted">✓ Το κείμενο εισήχθη</string>
+    <string name="voice__tap_to_speak">Πατήστε για ομιλία</string>
+    <string name="voice__recording">Εγγραφή…</string>
+    <string name="voice__detecting_speech">Ανίχνευση ομιλίας…</string>
+    <string name="voice__detecting_and_translating">Ανίχνευση και μετάφραση…</string>
+    <string name="voice__translate">Μετάφραση</string>
+    <string name="keyboard__add_keyboard">Προσθήκη πληκτρολογίου</string>
+    <string name="nativebar__long_press_minimize">Πατήστε παρατεταμένα για ελαχιστοποίηση</string>
 </resources>

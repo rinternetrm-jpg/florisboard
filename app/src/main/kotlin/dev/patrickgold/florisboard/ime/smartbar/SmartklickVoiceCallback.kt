@@ -40,6 +40,63 @@ interface SmartklickVoiceCallback {
      */
     fun onCorrectButtonUp(onComplete: () -> Unit = {})
 
+    /**
+     * Called when the Umschreiben (Rewrite) button is pressed.
+     * This should rewrite the given text using GPT.
+     * @param text The text to rewrite
+     * @param length The length: "short", "long"
+     * @param onResult Callback with the rewritten text (null on error)
+     */
+    fun onRewriteText(text: String, length: String, onResult: (String?) -> Unit)
+
+    /**
+     * Set the tonality for rewriting text.
+     * @param tonality The tonality: "native", "private", "casual", "formal", "professional", "funny"
+     */
+    fun setRewriteTonality(tonality: String)
+
+    /**
+     * Translate text to a target language.
+     * @param text The text to translate
+     * @param targetLanguage The target language code (e.g., "en", "ar", "tr")
+     * @param onResult Callback with the translated text (null on error)
+     */
+    fun translateText(text: String, targetLanguage: String, onResult: (String?) -> Unit)
+
+    /**
+     * Generate an answer to a message.
+     * @param message The message to answer
+     * @param length The length: "short", "long"
+     * @param tonality The tonality: "native", "private", "casual", "formal", "professional", "funny"
+     * @param isEmail Whether the message is an email (affects formatting)
+     * @param onResult Callback with the generated answer (null on error)
+     */
+    fun generateAnswer(message: String, length: String, tonality: String, isEmail: Boolean = false, onResult: (String?) -> Unit)
+
+    /**
+     * Get the last detected message from AccessibilityService.
+     * @return DetectedMessageInfo with text, sender, and source app, or null if not available
+     */
+    fun getLastDetectedMessage(): DetectedMessageInfo?
+
+    /**
+     * Check if AccessibilityService is enabled.
+     * @return true if the service is running
+     */
+    fun isAccessibilityServiceEnabled(): Boolean
+
+    /**
+     * Data class for detected message info
+     */
+    data class DetectedMessageInfo(
+        val text: String,
+        val senderName: String?,
+        val appPackage: String,
+        val timestamp: Long,
+        val isEmail: Boolean = false,
+        val appDisplayName: String = "Nachricht"
+    )
+
     companion object {
         // Use MutableStateFlow for Compose observability
         private val _isProcessing = kotlinx.coroutines.flow.MutableStateFlow(false)

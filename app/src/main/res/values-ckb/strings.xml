@@ -759,4 +759,48 @@
         <item quantity="one">{v} دانە</item>
         <item quantity="other">{v} دانە</item>
     </plurals>
+    <!-- Smartbar Action Buttons -->
+    <string name="smartbar__rewrite">دووبارە بنووسە</string>
+    <string name="smartbar__answer">وەڵام</string>
+    <string name="smartbar__note">تێبینی</string>
+    <string name="smartbar__back">گەڕانەوە</string>
+    <string name="smartbar__tonality_native">سروشتی</string>
+    <string name="smartbar__tonality_private">تایبەت</string>
+    <string name="smartbar__tonality_casual">ئاسایی</string>
+    <string name="smartbar__tonality_formal">فەرمی</string>
+    <string name="smartbar__tonality_professional">پیشەیی</string>
+    <string name="smartbar__tonality_funny">پێکەنیناوی</string>
+    <string name="smartbar__short">کورت</string>
+    <string name="smartbar__long">درێژ</string>
+    <string name="smartbar__new">نوێ</string>
+    <string name="smartbar__insert">زیادبکە</string>
+    <string name="smartbar__rewriting">دووبارە دەنووسێت…</string>
+    <string name="smartbar__generating_answer">وەڵام دروستدەکات…</string>
+    <string name="smartbar__generate_answer">وەڵام دروستبکە</string>
+    <string name="smartbar__answer_title">وەڵام</string>
+    <string name="smartbar__auto_mode">دۆخی ئۆتۆماتیک</string>
+    <string name="smartbar__auto_active">ئۆتۆماتیک چالاکە</string>
+    <string name="smartbar__enable_auto">← چالاک بکە</string>
+
+    <!-- Voice Input Strings -->
+    <string name="smartbar__no_connection">پەیوەندی بە خانەی دەق نییە</string>
+    <string name="smartbar__open_accessibility_settings">ڕێکخستنەکان بکەوە → گەیشتنەپێویی</string>
+    <string name="smartbar__notes">تێبینییەکان</string>
+    <string name="smartbar__error_notes">هەڵە لەگەڵ تێبینییەکان</string>
+    <string name="voice__mic_permission_required">ڕێگەدانی مایکرۆفۆن پێویستە</string>
+    <string name="voice__recording_failed">تۆمارکردن سەرنەکەوت</string>
+    <string name="voice__no_speech_detected">قسەکردن نەدۆزرایەوە</string>
+    <string name="voice__error">هەڵە</string>
+    <string name="voice__translating_to">وەرگێڕان بۆ</string>
+    <string name="voice__tonality">دەنگی زمان</string>
+    <string name="voice__processing">پرۆسەکردن…</string>
+    <string name="voice__server_error">هەڵەی سێرڤەر</string>
+    <string name="voice__text_inserted">✓ دەقەکە زیادکرا</string>
+    <string name="voice__tap_to_speak">دابگرە بۆ قسەکردن</string>
+    <string name="voice__recording">تۆمارکردن…</string>
+    <string name="voice__detecting_speech">دۆزینەوەی قسە…</string>
+    <string name="voice__detecting_and_translating">دۆزینەوە و وەرگێڕان…</string>
+    <string name="voice__translate">وەرگێڕان</string>
+    <string name="keyboard__add_keyboard">زیادکردنی کیبۆرد</string>
+    <string name="nativebar__long_press_minimize">درێژ پەنجە بکە بۆ بچوککردنەوە</string>
 </resources>
