@@ -94,6 +94,8 @@
     <string name="voice__error">Napaka</string>
     <string name="voice__translating_to">Prevajanje v</string>
     <string name="voice__tonality">Tonaliteta</string>
+    <string name="voice__tonality_prompt">Ukaz</string>
+    <string name="voice__tonality_learning">Učenje</string>
     <string name="voice__processing">Obdelava…</string>
     <string name="voice__server_error">Napaka strežnika</string>
     <string name="voice__text_inserted">✓ Besedilo vstavljeno</string>

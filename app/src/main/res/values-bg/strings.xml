@@ -120,6 +120,8 @@
     <string name="voice__error">Грешка</string>
     <string name="voice__translating_to">Превежда се на</string>
     <string name="voice__tonality">Тоналност</string>
+    <string name="voice__tonality_prompt">Подсказка</string>
+    <string name="voice__tonality_learning">Учене</string>
     <string name="voice__processing">Обработва се…</string>
     <string name="voice__server_error">Сървърна грешка</string>
     <string name="voice__text_inserted">✓ Текстът е вмъкнат</string>

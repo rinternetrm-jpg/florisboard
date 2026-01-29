@@ -113,6 +113,8 @@
     <string name="voice__error">오류</string>
     <string name="voice__translating_to">번역 중</string>
     <string name="voice__tonality">톤</string>
+    <string name="voice__tonality_prompt">프롬프트</string>
+    <string name="voice__tonality_learning">학습</string>
     <string name="voice__processing">처리 중…</string>
     <string name="voice__server_error">서버 오류</string>
     <string name="voice__text_inserted">✓ 텍스트 삽입됨</string>

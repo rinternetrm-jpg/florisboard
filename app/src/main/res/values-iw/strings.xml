@@ -374,6 +374,8 @@
     <string name="voice__error">שגיאה</string>
     <string name="voice__translating_to">מתרגם ל</string>
     <string name="voice__tonality">טונליות</string>
+    <string name="voice__tonality_prompt">פקודה</string>
+    <string name="voice__tonality_learning">למידה</string>
     <string name="voice__processing">מעבד…</string>
     <string name="voice__server_error">שגיאת שרת</string>
     <string name="voice__text_inserted">✓ הטקסט הוכנס</string>

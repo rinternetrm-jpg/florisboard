@@ -127,6 +127,8 @@
     <string name="voice__error">Gabim</string>
     <string name="voice__translating_to">Duke përkthyer në</string>
     <string name="voice__tonality">Tonaliteti</string>
+    <string name="voice__tonality_prompt">Komandë</string>
+    <string name="voice__tonality_learning">Mësim</string>
     <string name="voice__processing">Duke përpunuar…</string>
     <string name="voice__server_error">Gabim i serverit</string>
     <string name="voice__text_inserted">✓ Teksti u vendos</string>

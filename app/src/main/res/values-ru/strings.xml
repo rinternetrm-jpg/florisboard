@@ -124,6 +124,8 @@
     <string name="voice__error">Ошибка</string>
     <string name="voice__translating_to">Перевод на</string>
     <string name="voice__tonality">Тональность</string>
+    <string name="voice__tonality_prompt">Команда</string>
+    <string name="voice__tonality_learning">Обучение</string>
     <string name="voice__processing">Обработка…</string>
     <string name="voice__server_error">Ошибка сервера</string>
     <string name="voice__text_inserted">✓ Текст вставлен</string>

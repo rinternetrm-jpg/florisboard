@@ -118,6 +118,8 @@
     <string name="voice__error">错误</string>
     <string name="voice__translating_to">正在翻译</string>
     <string name="voice__tonality">语调</string>
+    <string name="voice__tonality_prompt">提示</string>
+    <string name="voice__tonality_learning">学习</string>
     <string name="voice__processing">处理中…</string>
     <string name="voice__server_error">服务器错误</string>
 

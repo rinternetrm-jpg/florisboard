@@ -58,6 +58,8 @@
     <string name="voice__error">خرابی</string>
     <string name="voice__translating_to">میں ترجمہ ہو رہا ہے</string>
     <string name="voice__tonality">لہجہ</string>
+    <string name="voice__tonality_prompt">حکم</string>
+    <string name="voice__tonality_learning">سیکھنا</string>
     <string name="voice__processing">پروسیسنگ…</string>
     <string name="voice__server_error">سرور کی خرابی</string>
     <string name="voice__text_inserted">✓ متن درج ہوگیا</string>

@@ -228,13 +228,14 @@ Der folgende Text ist gemäß diesen Regeln muttersprachlich zu rekonstruieren:"
 // Tonality modes with colors and style descriptions (matching Smartklick app)
 enum class Tonality(
     val id: Int,
-    val displayName: String,
+    val emoji: String,
+    val nameResId: Int,
     val color: Color,
     val description: String,
     val examples: List<String>
 ) {
     NATIVE(
-        5, "🟠 Muttersprachlich", Color(0xFFFF9800),
+        5, "🟠", R.string.smartbar__tonality_native, Color(0xFFFF9800),
         NATIVE_PROMPT,
         listOf(
             "'Morgen ich muss gehen zum Amt' → 'Morgen muss ich zum Amt gehen'",
@@ -243,22 +244,22 @@ enum class Tonality(
         )
     ),
     PRIVATE(
-        1, "💕 Privat", Color(0xFFE91E63),
+        1, "💕", R.string.smartbar__tonality_private, Color(0xFFE91E63),
         "Sehr liebevoll und intim. Benutze Kosenamen wie Schatz, Liebling, Babe. Füge passende Emojis hinzu (😘❤️💕). Schreibe wie zu deinem Partner.",
         listOf("Hey Schatz, wie war dein Tag? 😘", "Vermisse dich so sehr! ❤️", "Bis gleich, Liebling! 💕")
     ),
     PROMPT(
-        2, "🔵 Prompt", Color(0xFF2196F3),
+        2, "🔵", R.string.voice__tonality_prompt, Color(0xFF2196F3),
         "", // Prompt mode generates AI prompts - no style needed
         emptyList()
     ),
     CASUAL(
-        3, "😎 Locker", Color(0xFF4CAF50),
+        3, "😎", R.string.smartbar__tonality_casual, Color(0xFF4CAF50),
         "Locker und entspannt wie mit einem Kumpel. Du-Form. Kurz und direkt. Kann auch 'Hey' oder 'Mann' enthalten.",
         listOf("Hey, schick mir mal...", "Kannste mir...", "Mach das mal eben!")
     ),
     LEARNING(
-        4, "📚 Deutsch lernen", Color(0xFF9C27B0),
+        4, "📚", R.string.voice__tonality_learning, Color(0xFF9C27B0),
         "Korrigiere alle Grammatikfehler, falschen Artikel, falsche Satzstellung und Rechtschreibfehler. Mache aus gebrochenem Deutsch korrektes, natürliches Deutsch. Behalte den ursprünglichen Inhalt und die Aussage bei.",
         listOf("Eingabe: 'Ich spreche nix gut Deutsch' → Ausgabe: 'Ich spreche nicht gut Deutsch'", "Eingabe: 'Ich komme aus Türkei' → Ausgabe: 'Ich komme aus der Türkei'")
     )
@@ -629,7 +630,7 @@ fun VoiceInputLayout(
                 ) {
                     // Tonality indicator (always show)
                     Text(
-                        text = currentTonality.displayName,
+                        text = "${currentTonality.emoji} ${stringResource(currentTonality.nameResId)}",
                         color = currentTonality.color,
                         fontSize = 12.sp,
                     )
@@ -702,14 +703,14 @@ fun VoiceInputLayout(
                 items(Tonality.entries.size) { index ->
                     val tonality = Tonality.entries[index]
                     TonalityChip(
-                        text = tonality.displayName,
+                        text = "${tonality.emoji} ${stringResource(tonality.nameResId)}",
                         color = tonality.color,
                         isSelected = currentTonality == tonality,
                         onClick = {
                             currentTonality = tonality
                             showTonalitySelector = false
                             vibrateLight()
-                            Toast.makeText(context, "${context.getString(R.string.voice__tonality)}: ${tonality.displayName}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "${context.getString(R.string.voice__tonality)}: ${tonality.emoji} ${context.getString(tonality.nameResId)}", Toast.LENGTH_SHORT).show()
                         }
                     )
                 }
@@ -829,7 +830,7 @@ fun VoiceInputLayout(
             )
             ActionIcon(
                 icon = Icons.Default.Tune,
-                label = currentTonality.displayName.take(10),
+                label = "${currentTonality.emoji} ${stringResource(currentTonality.nameResId)}".take(10),
                 isActive = showTonalitySelector,
                 activeColor = currentTonality.color,
                 onClick = {

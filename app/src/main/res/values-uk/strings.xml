@@ -119,6 +119,8 @@
     <string name="voice__error">Помилка</string>
     <string name="voice__translating_to">Переклад на</string>
     <string name="voice__tonality">Тональність</string>
+    <string name="voice__tonality_prompt">Команда</string>
+    <string name="voice__tonality_learning">Навчання</string>
     <string name="voice__processing">Обробка…</string>
     <string name="voice__server_error">Помилка сервера</string>
     <string name="voice__text_inserted">✓ Текст вставлено</string>

@@ -119,6 +119,8 @@
     <string name="voice__error">Fout</string>
     <string name="voice__translating_to">Vertalen naar</string>
     <string name="voice__tonality">Tonaliteit</string>
+    <string name="voice__tonality_prompt">Prompt</string>
+    <string name="voice__tonality_learning">Leren</string>
     <string name="voice__processing">Verwerken…</string>
     <string name="voice__server_error">Serverfout</string>
     <string name="voice__text_inserted">✓ Tekst ingevoegd</string>

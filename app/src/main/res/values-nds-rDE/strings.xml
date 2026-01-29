@@ -60,6 +60,8 @@
     <string name="voice__error">Fehler</string>
     <string name="voice__translating_to">Översetten na</string>
     <string name="voice__tonality">Tonalität</string>
+    <string name="voice__tonality_prompt">Prompt</string>
+    <string name="voice__tonality_learning">Lernen</string>
     <string name="voice__processing">Warrt verarbeit…</string>
     <string name="voice__server_error">Server-Fehler</string>
     <string name="voice__text_inserted">✓ Text inföögt</string>

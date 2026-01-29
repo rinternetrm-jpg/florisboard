@@ -110,6 +110,8 @@
     <string name="voice__error">Chyba</string>
     <string name="voice__translating_to">Prekladanie do</string>
     <string name="voice__tonality">Tonalita</string>
+    <string name="voice__tonality_prompt">Príkaz</string>
+    <string name="voice__tonality_learning">Učenie</string>
     <string name="voice__processing">Spracúva sa…</string>
     <string name="voice__server_error">Chyba servera</string>
     <string name="voice__text_inserted">✓ Text vložený</string>

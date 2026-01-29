@@ -1033,6 +1033,8 @@
     <string name="voice__error">Kļūda</string>
     <string name="voice__translating_to">Tulko uz</string>
     <string name="voice__tonality">Tonalitāte</string>
+    <string name="voice__tonality_prompt">Komanda</string>
+    <string name="voice__tonality_learning">Mācīšanās</string>
     <string name="voice__processing">Apstrādā…</string>
     <string name="voice__server_error">Servera kļūda</string>
     <string name="voice__text_inserted">✓ Teksts ievietots</string>

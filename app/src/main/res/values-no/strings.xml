@@ -91,6 +91,8 @@
     <string name="voice__error">Feil</string>
     <string name="voice__translating_to">Oversetter til</string>
     <string name="voice__tonality">Tonalitet</string>
+    <string name="voice__tonality_prompt">Kommando</string>
+    <string name="voice__tonality_learning">Læring</string>
     <string name="voice__processing">Behandler…</string>
     <string name="voice__server_error">Serverfeil</string>
     <string name="voice__text_inserted">✓ Tekst satt inn</string>

@@ -265,6 +265,8 @@
     <string name="voice__error">Greška</string>
     <string name="voice__translating_to">Prevođenje na</string>
     <string name="voice__tonality">Tonalitet</string>
+    <string name="voice__tonality_prompt">Naredba</string>
+    <string name="voice__tonality_learning">Učenje</string>
     <string name="voice__processing">Obrada…</string>
     <string name="voice__server_error">Greška poslužitelja</string>
     <string name="voice__text_inserted">✓ Tekst umetnut</string>

@@ -75,6 +75,8 @@
     <string name="voice__error">Грешка</string>
     <string name="voice__translating_to">Преведување на</string>
     <string name="voice__tonality">Тоналитет</string>
+    <string name="voice__tonality_prompt">Наредба</string>
+    <string name="voice__tonality_learning">Учење</string>
     <string name="voice__processing">Обработка…</string>
     <string name="voice__server_error">Грешка на серверот</string>
     <string name="voice__text_inserted">✓ Текстот е вметнат</string>

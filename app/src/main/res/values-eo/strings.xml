@@ -801,6 +801,8 @@
     <string name="voice__error">Eraro</string>
     <string name="voice__translating_to">Tradukante al</string>
     <string name="voice__tonality">Tonaleco</string>
+    <string name="voice__tonality_prompt">Invito</string>
+    <string name="voice__tonality_learning">Lernado</string>
     <string name="voice__processing">Prilaborante…</string>
     <string name="voice__server_error">Servila eraro</string>
     <string name="voice__text_inserted">✓ Teksto enmetita</string>

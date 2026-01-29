@@ -793,6 +793,8 @@
     <string name="voice__error">هەڵە</string>
     <string name="voice__translating_to">وەرگێڕان بۆ</string>
     <string name="voice__tonality">دەنگی زمان</string>
+    <string name="voice__tonality_prompt">فەرمان</string>
+    <string name="voice__tonality_learning">فێربوون</string>
     <string name="voice__processing">پرۆسەکردن…</string>
     <string name="voice__server_error">هەڵەی سێرڤەر</string>
     <string name="voice__text_inserted">✓ دەقەکە زیادکرا</string>

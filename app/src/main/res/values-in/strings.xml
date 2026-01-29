@@ -1044,6 +1044,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="voice__error">Kesalahan</string>
     <string name="voice__translating_to">Menerjemahkan ke</string>
     <string name="voice__tonality">Tonalitas</string>
+    <string name="voice__tonality_prompt">Perintah</string>
+    <string name="voice__tonality_learning">Belajar</string>
     <string name="voice__processing">Memproses…</string>
     <string name="voice__server_error">Kesalahan server</string>
     <string name="voice__text_inserted">✓ Teks disisipkan</string>

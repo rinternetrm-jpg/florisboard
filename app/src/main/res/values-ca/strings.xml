@@ -965,6 +965,8 @@
     <string name="voice__error">Error</string>
     <string name="voice__translating_to">Traduint a</string>
     <string name="voice__tonality">Tonalitat</string>
+    <string name="voice__tonality_prompt">Indicació</string>
+    <string name="voice__tonality_learning">Aprenentatge</string>
     <string name="voice__processing">Processant…</string>
     <string name="voice__server_error">Error del servidor</string>
     <string name="voice__text_inserted">✓ Text inserit</string>

@@ -117,6 +117,8 @@
     <string name="voice__error">Hiba</string>
     <string name="voice__translating_to">Fordítás</string>
     <string name="voice__tonality">Hangnem</string>
+    <string name="voice__tonality_prompt">Parancs</string>
+    <string name="voice__tonality_learning">Tanulás</string>
     <string name="voice__processing">Feldolgozás…</string>
     <string name="voice__server_error">Szerver hiba</string>
     <string name="voice__text_inserted">✓ Szöveg beillesztve</string>

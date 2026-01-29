@@ -454,6 +454,8 @@
     <string name="voice__error">Çewtî</string>
     <string name="voice__translating_to">Werger dike bo</string>
     <string name="voice__tonality">Awaz</string>
+    <string name="voice__tonality_prompt">Ferman</string>
+    <string name="voice__tonality_learning">Fêrbûn</string>
     <string name="voice__processing">Dihê pêvajokirin…</string>
     <string name="voice__server_error">Çewtiya serverê</string>
 

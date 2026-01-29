@@ -75,6 +75,8 @@
     <string name="voice__error">ⵜⴰⵣⴳⴰⵍⵜ</string>
     <string name="voice__translating_to">ⴰⵙⵓⵖⵍ ⵙ</string>
     <string name="voice__tonality">ⵜⵓⵏⴰⵍⵉⵜⵜ</string>
+    <string name="voice__tonality_prompt">ⴰⵙⵙⵓⵜⵔ</string>
+    <string name="voice__tonality_learning">ⴰⵙⵍⵎⴷ</string>
     <string name="voice__processing">ⴰⵙⵎⴷⵢⴰ…</string>
     <string name="voice__server_error">ⵜⴰⵣⴳⴰⵍⵜ ⵏ ⵓⵏⴰⴼⴰⵡ</string>
     <string name="voice__text_inserted">✓ ⴰⴹⵕⵉⵚ ⵉⵜⵜⵓⵙⴽⵛⵎ</string>

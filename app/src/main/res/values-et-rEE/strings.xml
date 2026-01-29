@@ -131,6 +131,8 @@
     <string name="voice__error">Viga</string>
     <string name="voice__translating_to">Tõlgib keelde</string>
     <string name="voice__tonality">Tonaalsus</string>
+    <string name="voice__tonality_prompt">Käsklus</string>
+    <string name="voice__tonality_learning">Õppimine</string>
     <string name="voice__processing">Töötlemine…</string>
     <string name="voice__server_error">Serveri viga</string>
     <string name="voice__text_inserted">✓ Tekst sisestatud</string>

@@ -524,6 +524,8 @@
     <string name="voice__error">Virhe</string>
     <string name="voice__translating_to">Käännetään kielelle</string>
     <string name="voice__tonality">Sävyisyys</string>
+    <string name="voice__tonality_prompt">Kehote</string>
+    <string name="voice__tonality_learning">Oppiminen</string>
     <string name="voice__processing">Käsitellään…</string>
     <string name="voice__server_error">Palvelinvirhe</string>
     <string name="voice__text_inserted">✓ Teksti lisätty</string>

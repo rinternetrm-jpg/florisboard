@@ -120,6 +120,8 @@
     <string name="voice__error">エラー</string>
     <string name="voice__translating_to">翻訳中</string>
     <string name="voice__tonality">トーン</string>
+    <string name="voice__tonality_prompt">プロンプト</string>
+    <string name="voice__tonality_learning">学習</string>
     <string name="voice__processing">処理中…</string>
     <string name="voice__server_error">サーバーエラー</string>
     <string name="voice__text_inserted">✓ テキスト挿入完了</string>

@@ -360,6 +360,8 @@
     <string name="voice__error">Fallu</string>
     <string name="voice__translating_to">Traduciendo a</string>
     <string name="voice__tonality">Tonalidá</string>
+    <string name="voice__tonality_prompt">Comandu</string>
+    <string name="voice__tonality_learning">Deprendizax</string>
     <string name="voice__processing">Procesando…</string>
     <string name="voice__server_error">Fallu del sirvidor</string>
     <string name="voice__text_inserted">✓ Testu inxertáu</string>

@@ -122,6 +122,8 @@
     <string name="voice__error">خطأ</string>
     <string name="voice__translating_to">الترجمة إلى</string>
     <string name="voice__tonality">النبرة</string>
+    <string name="voice__tonality_prompt">أمر</string>
+    <string name="voice__tonality_learning">تعلم</string>
     <string name="voice__processing">جاري المعالجة…</string>
     <string name="voice__server_error">خطأ في الخادم</string>
     <string name="voice__text_inserted">✓ تم إدراج النص</string>

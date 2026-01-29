@@ -126,6 +126,8 @@
     <string name="voice__error">Hata</string>
     <string name="voice__translating_to">Çevriliyor</string>
     <string name="voice__tonality">Tonalite</string>
+    <string name="voice__tonality_prompt">Komut</string>
+    <string name="voice__tonality_learning">Öğrenme</string>
     <string name="voice__processing">İşleniyor…</string>
     <string name="voice__server_error">Sunucu hatası</string>
     <string name="voice__text_inserted">✓ Metin eklendi</string>

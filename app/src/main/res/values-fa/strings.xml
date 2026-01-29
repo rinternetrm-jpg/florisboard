@@ -385,6 +385,8 @@
     <string name="voice__error">خطا</string>
     <string name="voice__translating_to">در حال ترجمه به</string>
     <string name="voice__tonality">لحن</string>
+    <string name="voice__tonality_prompt">دستور</string>
+    <string name="voice__tonality_learning">یادگیری</string>
     <string name="voice__processing">در حال پردازش…</string>
     <string name="voice__server_error">خطای سرور</string>
     <string name="voice__text_inserted">✓ متن درج شد</string>

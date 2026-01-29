@@ -467,6 +467,8 @@
     <string name="voice__error">Σφάλμα</string>
     <string name="voice__translating_to">Μετάφραση σε</string>
     <string name="voice__tonality">Τονικότητα</string>
+    <string name="voice__tonality_prompt">Εντολή</string>
+    <string name="voice__tonality_learning">Μάθηση</string>
     <string name="voice__processing">Επεξεργασία…</string>
     <string name="voice__server_error">Σφάλμα διακομιστή</string>
     <string name="voice__text_inserted">✓ Το κείμενο εισήχθη</string>

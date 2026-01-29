@@ -142,6 +142,8 @@
     <string name="voice__error">Fel</string>
     <string name="voice__translating_to">Översätter till</string>
     <string name="voice__tonality">Tonalitet</string>
+    <string name="voice__tonality_prompt">Prompt</string>
+    <string name="voice__tonality_learning">Lärande</string>
     <string name="voice__processing">Bearbetar…</string>
     <string name="voice__server_error">Serverfel</string>
     <string name="voice__text_inserted">✓ Text infogad</string>

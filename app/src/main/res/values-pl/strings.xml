@@ -123,6 +123,8 @@
     <string name="voice__error">Błąd</string>
     <string name="voice__translating_to">Tłumaczenie na</string>
     <string name="voice__tonality">Tonacja</string>
+    <string name="voice__tonality_prompt">Polecenie</string>
+    <string name="voice__tonality_learning">Nauka</string>
     <string name="voice__processing">Przetwarzanie…</string>
     <string name="voice__server_error">Błąd serwera</string>
     <string name="voice__text_inserted">✓ Tekst wstawiony</string>

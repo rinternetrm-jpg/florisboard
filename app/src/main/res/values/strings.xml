@@ -161,6 +161,8 @@
     <string name="voice__error">Error</string>
     <string name="voice__translating_to">Translating to</string>
     <string name="voice__tonality">Tonality</string>
+    <string name="voice__tonality_prompt">Prompt</string>
+    <string name="voice__tonality_learning">Learning</string>
     <string name="voice__processing">Processing…</string>
     <string name="voice__server_error">Server error</string>
     <string name="voice__text_inserted">✓ Text inserted</string>
