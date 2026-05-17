@@ -46,6 +46,8 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
+import dev.patrickgold.florisboard.keyboardManager
+import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 
 private const val TAG = "Smartbar"
 
@@ -366,16 +368,23 @@ fun PredictionBar(
                 }
             )
 
-            // Button 3: Notiz
+            // Button 3: Mikrofon
             SmartbarButton(
-                text = stringResource(R.string.smartbar__note),
-                icon = "📝",
+                text = "Mikrofon",
+                icon = "🎤",
                 backgroundColor = SmartklickOrange,
                 textColor = Color.White,
                 modifier = Modifier.weight(1f),
                 onClick = {
-                    Log.d(TAG, "Notiz clicked")
-                    onNoteClick(context)
+                    Log.d(TAG, "Mikrofon clicked")
+                    try {
+                        val keyboardManager by context.keyboardManager()
+                        val voiceKeyData = TextKeyData.SMARTKLICK_VOICE
+                        keyboardManager.inputEventDispatcher.sendDown(voiceKeyData)
+                        keyboardManager.inputEventDispatcher.sendUp(voiceKeyData)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error triggering voice", e)
+                    }
                 }
             )
         }

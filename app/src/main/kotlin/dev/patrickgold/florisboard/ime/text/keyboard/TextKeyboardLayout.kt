@@ -25,13 +25,10 @@ import android.view.animation.AccelerateInterpolator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -56,14 +53,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.editorInstance
@@ -119,6 +121,7 @@ fun TextKeyboardLayout(
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val glideTypingManager by context.glideTypingManager()
+    val keyboardManager by context.keyboardManager()
 
     val keyboard = evaluator.keyboard as TextKeyboard
     val glideEnabledInternal by prefs.glide.enabled.observeAsState()
@@ -307,6 +310,7 @@ fun TextKeyboardLayout(
             TextKeyButton(
                 textKey, evaluator, desiredKey,
                 debugShowTouchBoundaries,
+                onSmartklickCorrectTap = { keyboardManager.handleSmartklickCorrect() },
             )
         }
 
@@ -328,6 +332,7 @@ private fun TextKeyButton(
     evaluator: ComputingEvaluator,
     desiredKey: TextKey,
     debugShowTouchBoundaries: Boolean,
+    onSmartklickCorrectTap: () -> Unit,
 ) = with(LocalDensity.current) {
     val keyCode = key.computedData.code
     val attributes = mapOf(
@@ -357,12 +362,20 @@ private fun TextKeyButton(
     }
 
     if (isSmartklickKey) {
-        // SMARTKLICK: Custom rendering for K and Mic buttons with green background
+        val tapModifier = if (keyCode == KeyCode.SMARTKLICK_CORRECT) {
+            Modifier.pointerInput(onSmartklickCorrectTap) {
+                detectTapGestures(onTap = { onSmartklickCorrectTap() })
+            }
+        } else {
+            Modifier
+        }
+        // SMARTKLICK: Custom rendering for K and Mic buttons with green background.
         Box(
             modifier = Modifier
                 .requiredSize(size)
                 .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() }
-                .background(smartklickBackground, shape = RoundedCornerShape(8.dp)),
+                .background(smartklickBackground, shape = RoundedCornerShape(8.dp))
+                .then(tapModifier),
             contentAlignment = Alignment.Center,
         ) {
             key.label?.let { label ->
@@ -383,7 +396,6 @@ private fun TextKeyButton(
             }
         }
     } else {
-        // Normal key rendering via Snygg
         SnyggBox(
             FlorisImeUi.Key.elementName,
             attributes = attributes,
@@ -392,45 +404,45 @@ private fun TextKeyButton(
                 .requiredSize(size)
                 .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() },
         ) {
-        val isTelPadKey = key.computedData.type == KeyType.NUMERIC && evaluator.keyboard.mode == KeyboardMode.PHONE
-        key.label?.let { label ->
-            var customLabel = label
-            if (key.computedData.code == KeyCode.SPACE) {
-                val prefs by FlorisPreferenceStore
-                val spaceBarMode by prefs.keyboard.spaceBarMode.observeAsState()
-                when (spaceBarMode) {
-                    SpaceBarMode.NOTHING -> return@let
-                    SpaceBarMode.CURRENT_LANGUAGE -> {}
-                    SpaceBarMode.SPACE_BAR_KEY -> customLabel = "␣"
+            val isTelPadKey = key.computedData.type == KeyType.NUMERIC && evaluator.keyboard.mode == KeyboardMode.PHONE
+            key.label?.let { label ->
+                var customLabel = label
+                if (key.computedData.code == KeyCode.SPACE) {
+                    val prefs by FlorisPreferenceStore
+                    val spaceBarMode by prefs.keyboard.spaceBarMode.observeAsState()
+                    when (spaceBarMode) {
+                        SpaceBarMode.NOTHING -> return@let
+                        SpaceBarMode.CURRENT_LANGUAGE -> {}
+                        SpaceBarMode.SPACE_BAR_KEY -> customLabel = "␣"
+                    }
                 }
+                SnyggText(
+                    modifier = Modifier
+                        .wrapContentSize()
+                        .align(if (isTelPadKey) BiasAlignment(-0.5f, 0f) else Alignment.Center),
+                    text = customLabel,
+                )
             }
-            SnyggText(
-                modifier = Modifier
-                    .wrapContentSize()
-                    .align(if (isTelPadKey) BiasAlignment(-0.5f, 0f) else Alignment.Center),
-                text = customLabel,
-            )
+            key.hintedLabel?.let { hintedLabel ->
+                SnyggText(
+                    elementName = FlorisImeUi.KeyHint.elementName,
+                    attributes = attributes,
+                    selector = selector,
+                    modifier = Modifier
+                        .wrapContentSize()
+                        .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopEnd),
+                    text = hintedLabel,
+                )
+            }
+            key.foregroundImageVector?.let { imageVector ->
+                SnyggIcon(
+                    modifier = Modifier.align(Alignment.Center),
+                    imageVector = imageVector,
+                    contentDescription = null,
+                )
+            }
         }
-        key.hintedLabel?.let { hintedLabel ->
-            SnyggText(
-                elementName = FlorisImeUi.KeyHint.elementName,
-                attributes = attributes,
-                selector = selector,
-                modifier = Modifier
-                    .wrapContentSize()
-                    .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopEnd),
-                text = hintedLabel,
-            )
-        }
-        key.foregroundImageVector?.let { imageVector ->
-            SnyggIcon(
-                modifier = Modifier.align(Alignment.Center),
-                imageVector = imageVector,
-                contentDescription = null,
-            )
-        }
-        }
-    } // end else (normal key rendering)
+    }
     if (debugShowTouchBoundaries) {
         Box(
             modifier = Modifier

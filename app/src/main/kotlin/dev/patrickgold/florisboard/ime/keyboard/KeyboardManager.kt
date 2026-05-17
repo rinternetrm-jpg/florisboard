@@ -731,6 +731,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     override fun onInputKeyUp(data: KeyData) = activeState.batchEdit {
+        android.util.Log.d("SmartklickDispatch", "KeyboardManager.onInputKeyUp code=${data.code} type=${data.type} label=${data.label}")
         android.util.Log.d("SmartklickDebug", "KeyboardManager.onInputKeyUp: code=${data.code}")
         when (data.code) {
             KeyCode.ARROW_DOWN,

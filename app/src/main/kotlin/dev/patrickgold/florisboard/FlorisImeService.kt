@@ -479,6 +479,11 @@ class FlorisImeService : LifecycleInputMethodService() {
                 // Navbar (Smartbar): Smartklick boolean -> FlorisBoard smartbar.enabled
                 val navbarEnabled = smartklickPrefs.getBoolean("navbar_enabled", true)
                 prefs.smartbar.enabled.set(navbarEnabled)
+
+                // Number Row: Smartklick boolean -> FlorisBoard keyboard.numberRow
+                val numberRowEnabled = smartklickPrefs.getBoolean("number_row", true)
+                prefs.keyboard.numberRow.set(numberRowEnabled)
+                android.util.Log.d("FlorisImeService", "Synced number row: $numberRowEnabled")
                 android.util.Log.d("FlorisImeService", "Synced navbar/smartbar: $navbarEnabled")
 
                 // Auto Capitalization: Smartklick boolean -> FlorisBoard correction.autoCapitalization
@@ -878,42 +883,49 @@ class FlorisImeService : LifecycleInputMethodService() {
                         )
                     }
                     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-                        androidx.compose.foundation.layout.Column(
-                            modifier = Modifier
-                                .weight(keyboardWeight)
-                                .wrapContentHeight(),
-                        ) {
-                            // SMARTKLICK: NativeBar - Shows translation in user's native language
-                            // Hide NativeBar when Answer or Rewrite panel is active
-                            if (!AnswerState.isActive && !RewriteState.isActive) {
-                                NativeBar()
-                            }
-
-                            // SMARTKLICK: PredictionBar - GPT word predictions (only in TEXT mode and if enabled)
-                            // Read settings version to trigger recomposition when settings change
-                            val settingsVersion by smartklickSettingsVersion.collectAsState()
-                            val wordSuggestionsEnabled = androidx.compose.runtime.remember(settingsVersion) {
-                                applicationContext.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
-                                    .getBoolean("word_suggestions", true)
-                            }
-
-                            if (state.imeUiMode == ImeUiMode.TEXT && wordSuggestionsEnabled) {
-                                PredictionBar()
-                            }
-
-                            Box(
-                                modifier = Modifier.fillMaxWidth(),
+                        // SMARTKLICK: Create locale-aware context so stringResource() and
+                        // context.getString() resolve to the user's chosen app_language,
+                        // not the Android system locale.
+                        val settingsVersion by smartklickSettingsVersion.collectAsState()
+                        val smartklickContext = androidx.compose.runtime.remember(settingsVersion) {
+                            val prefs = applicationContext.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+                            val lang = prefs.getString("app_language", "de") ?: "de"
+                            val config = android.content.res.Configuration(resources.configuration)
+                            config.setLocale(java.util.Locale(lang))
+                            applicationContext.createConfigurationContext(config)
+                        }
+                        CompositionLocalProvider(LocalContext provides smartklickContext) {
+                            androidx.compose.foundation.layout.Column(
+                                modifier = Modifier
+                                    .weight(keyboardWeight)
+                                    .wrapContentHeight(),
                             ) {
-                                // SMARTKLICK: Debug logging for which layout is being rendered
-                                android.util.Log.d("SmartklickDebug", "Rendering layout for imeUiMode=${state.imeUiMode}")
-                                when (state.imeUiMode) {
-                                    ImeUiMode.TEXT -> TextInputLayout()
-                                    ImeUiMode.MEDIA -> MediaInputLayout()
-                                    ImeUiMode.CLIPBOARD -> ClipboardInputLayout()
-                                    ImeUiMode.VOICE -> {
-                                        android.util.Log.d("SmartklickDebug", "About to call VoiceInputLayout()")
-                                        VoiceInputLayout()
-                                        android.util.Log.d("SmartklickDebug", "VoiceInputLayout() returned")
+                                // SMARTKLICK: NativeBar - Shows translation in user's native language
+                                // Hide NativeBar when Answer or Rewrite panel is active
+                                if (!AnswerState.isActive && !RewriteState.isActive) {
+                                    NativeBar()
+                                }
+
+                                // SMARTKLICK: PredictionBar - GPT word predictions (only in TEXT mode and if enabled)
+                                val wordSuggestionsEnabled = androidx.compose.runtime.remember(settingsVersion) {
+                                    applicationContext.getSharedPreferences("VoiceKeyboardPrefs", Context.MODE_PRIVATE)
+                                        .getBoolean("word_suggestions", true)
+                                }
+
+                                if (state.imeUiMode == ImeUiMode.TEXT && wordSuggestionsEnabled) {
+                                    PredictionBar()
+                                }
+
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    when (state.imeUiMode) {
+                                        ImeUiMode.TEXT -> TextInputLayout()
+                                        ImeUiMode.MEDIA -> MediaInputLayout()
+                                        ImeUiMode.CLIPBOARD -> ClipboardInputLayout()
+                                        ImeUiMode.VOICE -> {
+                                            VoiceInputLayout()
+                                        }
                                     }
                                 }
                             }

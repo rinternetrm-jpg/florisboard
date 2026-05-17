@@ -66,11 +66,11 @@ class InputFeedbackController private constructor(private val ims: InputMethodSe
         val smartklickPrefs = ims.getSharedPreferences("VoiceKeyboardPrefs", android.content.Context.MODE_PRIVATE)
         val vibrationEnabled = smartklickPrefs.getBoolean("vibration_enabled", true)
         val soundEnabled = smartklickPrefs.getBoolean("sound_enabled", false)
-
-        android.util.Log.e("InputFeedback", "keyPress: vibration=$vibrationEnabled, sound=$soundEnabled (from SharedPrefs)")
+        val vibrationIntensity = smartklickPrefs.getInt("vibration_intensity", 50)
+        val intensityFactor = vibrationIntensity / 100.0
 
         if (soundEnabled) performAudioFeedback(data, 1.0)
-        if (vibrationEnabled) performHapticFeedback(data, 1.0)
+        if (vibrationEnabled && vibrationIntensity > 0) performHapticFeedback(data, intensityFactor)
     }
 
     fun keyLongPress(data: KeyData = TextKeyData.UNSPECIFIED) {

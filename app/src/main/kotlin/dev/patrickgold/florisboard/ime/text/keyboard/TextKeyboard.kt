@@ -20,6 +20,7 @@ import dev.patrickgold.florisboard.ime.keyboard.Key
 import dev.patrickgold.florisboard.ime.keyboard.Keyboard
 import dev.patrickgold.florisboard.ime.keyboard.KeyboardMode
 import dev.patrickgold.florisboard.ime.popup.PopupMapping
+import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import kotlin.math.abs
 
 class TextKeyboard(
@@ -37,7 +38,21 @@ class TextKeyboard(
     override fun getKeyForPos(pointerX: Float, pointerY: Float): TextKey? {
         for (key in keys()) {
             if (key.touchBounds.contains(pointerX, pointerY)) {
+                if (key.computedData.code == KeyCode.SMARTKLICK_CORRECT || key.computedData.code == KeyCode.SMARTKLICK_VOICE) {
+                    android.util.Log.d(
+                        "SmartklickDebug",
+                        "getKeyForPos matched Smartklick key code=${key.computedData.code} pointer=($pointerX,$pointerY) touch=${key.touchBounds} visible=${key.visibleBounds} enabled=${key.isEnabled}",
+                    )
+                }
                 return key
+            }
+        }
+        for (key in keys()) {
+            if (key.computedData.code == KeyCode.SMARTKLICK_CORRECT || key.computedData.code == KeyCode.SMARTKLICK_VOICE) {
+                android.util.Log.d(
+                    "SmartklickDebug",
+                    "getKeyForPos missed Smartklick key code=${key.computedData.code} pointer=($pointerX,$pointerY) touch=${key.touchBounds} visible=${key.visibleBounds} enabled=${key.isEnabled}",
+                )
             }
         }
         return null

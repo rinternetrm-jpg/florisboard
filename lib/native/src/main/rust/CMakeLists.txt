@@ -47,6 +47,7 @@ add_custom_target(
     fl_native_rust_build ALL
     COMMAND ${CARGO_EXECUTABLE} rustc --release --locked --target ${RUST_TARGET} --
         -C linker="${LLVM_TOOLCHAIN}/${ANDROID_TARGET}${CMAKE_ANDROID_API}-clang"
+        -C link-arg=-Wl,-z,max-page-size=16384
     DEPENDS setup_rust_target
     BYPRODUCTS ${FL_NATIVE_RUST_PATH}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -56,5 +57,5 @@ add_dependencies(fl_native fl_native_rust_build)
 
 # TODO: check if there's a better way than allowing multiple symbol definitions
 target_link_libraries(fl_native
-    android log -Wl,--whole-archive -Wl,--allow-multiple-definition -Wl,--build-id=none ${FL_NATIVE_RUST_PATH}
+    android log -Wl,--whole-archive -Wl,--allow-multiple-definition -Wl,--build-id=none -Wl,-z,max-page-size=16384 ${FL_NATIVE_RUST_PATH}
 )
